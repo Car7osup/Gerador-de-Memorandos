@@ -651,7 +651,7 @@ function syncBadgeText() {
 }
 
 // ==========================================
-// NÚMERO POR EXTENSO (MINÚSCULO)
+// NÚMERO POR EXTENSO (MINÚSCULO — SÓ SERVIÇOS E T.I.)
 // ==========================================
 function numeroPorExtenso(n, feminino = false) {
   n = parseInt(n, 10);
@@ -692,11 +692,6 @@ function formatPlural(u, q) {
   if (str === 'SERVIÇO') return 'SERVIÇOS';
   if (!str.endsWith('S')) return str + 'S';
   return str;
-}
-
-function formatQtdExtenso(q, unit) {
-  q = parseInt(q, 10) || 1;
-  return `${String(q).padStart(2, "0")} (${numeroPorExtenso(q, isUnidadeFeminina(unit))}) ${formatPlural(unit, q)}`;
 }
 
 // ==========================================
@@ -1067,15 +1062,17 @@ function buildDocData() {
     assuntoTxt = mapAssunto[state.category] || 'MATERIAIS';
   }
 
+  // NAS TABELAS: SEM EXTENSO (ex: "04 UNIDADES")
   const itensWord = state.items.map((it, idx) => {
     const numStr = String(idx + 1).padStart(2, '0');
     const prodStr = (it.name || '').toUpperCase();
     const q = parseInt(it.qty, 10) || 1;
     const u = it.unit || (isSrv || isTI ? 'SERVIÇO' : 'UNIDADE');
-    const qtdStr = formatQtdExtenso(q, u);
+    const qtdStr = `${String(q).padStart(2, '0')} ${formatPlural(u, q)}`;
     return { NUM: numStr, PRODUTO: prodStr, PRODUTOS: prodStr, APARELHO: prodStr, QTD: qtdStr, QUANTIDADE: qtdStr };
   });
 
+  // NO CORPO DE SERVIÇOS: COM EXTENSO MINÚSCULO
   let srvSolicitacao = "MANUTENÇÃO", srvDetalhe = "";
   if (isSrv && state.items.length > 0) {
     const partesDetalhe = state.items.map(it => {
@@ -1097,6 +1094,7 @@ function buildDocData() {
     srvDetalhe = partesDetalhe.join(", ");
   }
 
+  // NO CORPO DE T.I.: COM EXTENSO MINÚSCULO
   let tiServico = "MANUTENÇÃO", tiDao = "DE", tiAparelho = "EQUIPAMENTOS DE T.I.";
   if (isTI && state.items.length > 0) {
     const firstIt = state.items[0];
