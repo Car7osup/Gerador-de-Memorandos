@@ -24,248 +24,325 @@
     --ink-soft:#4b5566; --gold:#a9791f; --gold-soft:#e8d8ae; --consumo:#2f6f4f;
     --consumo-bg:#e7f2ec; --danger:#b91c1c; --danger-bg:#fdecec;
     --surface:#ffffff; --surface-muted:#f3f1ec; --line:#e2ddd0;
+    --input-bg:#ffffff; --row-even:#faf9f6; --hover-bg:#f8fafc; --active-bg:#eef4fa;
   }
+  body.dark{
+    --navy:#60a5fa; --navy-dark:#1e3a5f; --ink:#f1f5f9; --ink-soft:#94a3b8;
+    --gold:#d99b26; --gold-soft:#fde68a; --consumo:#34d399; --consumo-bg:#064e3b;
+    --danger:#f87171; --danger-bg:#450a0a;
+    --surface:#1e293b; --surface-muted:#0f172a; --line:#334155;
+    --input-bg:#0f172a; --row-even:#162032; --hover-bg:#273549; --active-bg:#1e3a5f;
+  }
+
   *{font-family:'Inter',system-ui,sans-serif;}
   .font-mono-num{font-family:'IBM Plex Mono', monospace;}
-  body{background:var(--surface-muted); color:var(--ink);}
+  body{background:var(--surface-muted); color:var(--ink); transition:background .2s, color .2s;}
+
+  .header-bar{background:#1a3a5c; color:#fff;}
+  body.dark .header-bar{background:#0b192c; border:1px solid var(--line);}
 
   .step-badge{
-    width:28px;height:28px;border-radius:9999px; display:flex;align-items:center;justify-content:center;
-    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; background:var(--navy); color:#fff; flex-shrink:0;
+    width:26px;height:26px;border-radius:9999px; display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:12px; background:#1a3a5c; color:#fff; flex-shrink:0;
   }
-  .step-badge.done{background:var(--consumo);}
-  .field-label{font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft);}
+  body.dark .step-badge{background:#2563eb;}
+  .step-badge.done{background:#2f6f4f;}
+  body.dark .step-badge.done{background:#059669;}
+
+  .field-label{font-size:11.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft);}
 
   input[type=text], input[type=number], select{
-    background:#fff; border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:14px; color:var(--ink); width:100%; transition:border-color .15s, box-shadow .15s;
+    background:var(--input-bg); border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:14px; color:var(--ink); width:100%; transition:border-color .15s, box-shadow .15s;
   }
-  input:focus, select:focus{ outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(26,58,92,0.12); }
+  input:focus, select:focus{ outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(26,58,92,0.15); }
 
-  .btn{ display:inline-flex; align-items:center; gap:8px; justify-content:center; padding:10px 18px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; transition: transform .08s, box-shadow .15s, background .15s; border:1px solid transparent; }
+  .btn{ display:inline-flex; align-items:center; gap:8px; justify-content:center; padding:9px 16px; border-radius:8px; font-weight:600; font-size:13.5px; cursor:pointer; transition: transform .08s, box-shadow .15s, background .15s; border:1px solid transparent; }
   .btn:active{transform:scale(0.97);}
-  .btn-primary{background:var(--navy); color:#fff;} .btn-primary:hover{background:var(--navy-dark);} .btn-primary:disabled{background:#c9c4b6; cursor:not-allowed;}
-  .btn-gold{background:var(--gold); color:#fff;} .btn-gold:hover{background:#8f6519;} .btn-gold:disabled{background:#c9c4b6; cursor:not-allowed;}
-  .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink-soft);} .btn-ghost:hover{background:var(--surface-muted); color:var(--ink);}
-  .btn-danger-ghost{background:transparent; color:var(--danger); border-color:#f3b7b7;} .btn-danger-ghost:hover{background:var(--danger-bg);}
+  .btn-primary{background:#1a3a5c; color:#fff;} .btn-primary:hover{background:#0e2338;} .btn-primary:disabled{background:#64748b; opacity:.5; cursor:not-allowed;}
+  .btn-gold{background:var(--gold); color:#fff;} .btn-gold:hover{filter:brightness(.92);} .btn-gold:disabled{background:#94a3b8; opacity:.55; cursor:not-allowed;}
+  .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink-soft);} .btn-ghost:hover{background:var(--hover-bg); color:var(--ink);}
+  .btn-danger-ghost{background:transparent; color:var(--danger); border-color:var(--danger);} .btn-danger-ghost:hover{background:var(--danger-bg);}
+
   .card{background:var(--surface); border:1px solid var(--line); border-radius:14px;}
 
   .cat-btn{
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-    padding:14px 10px; border-radius:12px; border:2px solid var(--line); background:#fff;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    padding:12px 8px; border-radius:12px; border:2px solid var(--line); background:var(--surface);
     cursor:pointer; transition:all .15s; text-align:center;
   }
-  .cat-btn:hover{border-color:var(--navy); background:#f8fafc; transform:translateY(-1px);}
-  .cat-btn.active{border-color:var(--navy); background:#eef4fa; box-shadow:0 0 0 3px rgba(26,58,92,0.12);}
+  .cat-btn:hover{border-color:var(--navy); background:var(--hover-bg); transform:translateY(-1px);}
+  .cat-btn.active{border-color:var(--navy); background:var(--active-bg); box-shadow:0 0 0 3px rgba(59,130,246,0.15);}
 
   .market-item{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
-    padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#fff;
+    padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface);
     transition:border-color .15s, background .15s;
   }
   .market-item.has-qty{border-color:var(--consumo); background:var(--consumo-bg);}
 
   .qty-btn{
-    width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center;
-    font-weight:700; font-size:16px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy);
+    width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:15px; cursor:pointer; border:1px solid var(--line); background:var(--input-bg); color:var(--navy);
     transition:all .1s; user-select:none;
   }
-  .qty-btn:hover{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .qty-btn:hover{background:#1a3a5c; color:#fff; border-color:#1a3a5c;}
   .qty-btn:active{transform:scale(0.92);}
 
-  table.items-table tbody tr:nth-child(even){background:#faf9f6;}
-  table.items-table td, table.items-table th{padding:10px 12px; font-size:13.5px;}
+  table.items-table tbody tr:nth-child(even){background:var(--row-even);}
+  table.items-table td, table.items-table th{padding:9px 10px; font-size:13px;}
+
+  /* Prévia Folha A4 (Sempre branca como papel real) */
+  .a4-paper{
+    background:#ffffff; color:#111827; border:1px solid #d6d3c9; border-radius:8px;
+    box-shadow:0 10px 25px -5px rgba(0,0,0,0.12); padding:28px 26px;
+    font-family:'Times New Roman', Georgia, serif; font-size:12.5px; line-height:1.45;
+  }
+  .a4-paper *{font-family:'Times New Roman', Georgia, serif;}
+
+  /* Toast */
+  #toastContainer{position:fixed; top:18px; right:18px; z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none;}
+  .toast{
+    pointer-events:auto; padding:12px 16px; border-radius:10px; font-size:13.5px; font-weight:600;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2); display:flex; align-items:center; gap:8px;
+    animation:slideIn .2s ease-out; color:#fff;
+  }
+  .toast.success{background:#166534;}
+  .toast.error{background:#991b1b;}
+  .toast.info{background:#1e3a5f;}
+  @keyframes slideIn{from{opacity:0; transform:translateX(24px);} to{opacity:1; transform:translateX(0);}}
 
   .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-  .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 8px; }
-  .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 8px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
 </style>
 </head>
-<body class="min-h-screen pb-12">
+<body class="min-h-screen pb-28">
 
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
-    <header class="bg-[var(--navy)] text-white p-5 sm:p-6 rounded-xl shadow-sm flex flex-wrap justify-between items-center gap-3">
+  <div id="toastContainer"></div>
+
+  <!-- HEADER -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5">
+    <header class="header-bar p-4 sm:p-5 rounded-xl shadow-sm flex flex-wrap justify-between items-center gap-3">
       <div>
-        <p class="text-[11px] text-[var(--gold-soft)] font-bold uppercase tracking-widest mb-1">Prefeitura Municipal</p>
-        <h1 class="text-xl font-bold">SEMED · Gerador de Memorandos</h1>
+        <p class="text-[10.5px] text-[var(--gold-soft)] font-bold uppercase tracking-widest">Prefeitura Municipal de Bom Jardim</p>
+        <h1 class="text-lg sm:text-xl font-bold">SEMED · Gerador de Memorandos</h1>
       </div>
-      <div id="savedBadge" class="hidden text-xs bg-white/15 px-3 py-1.5 rounded-full text-[var(--gold-soft)] font-medium">
-        💾 Dados da escola salvos automaticamente
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openHistoryModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+          🕘 Histórico <span id="historyCount" class="bg-white/20 px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button type="button" id="darkModeBtn" onclick="toggleDarkMode()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer" title="Alternar tema">
+          🌙 Escuro
+        </button>
       </div>
     </header>
   </div>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-    <div class="flex items-center gap-2 text-sm text-[var(--ink-soft)] flex-wrap px-2">
-      <span id="stepBadge1" class="step-badge">1</span> Identificação <span class="mx-1 text-[var(--line)]">—</span>
-      <span id="stepBadge2" class="step-badge">2</span> Categoria <span class="mx-1 text-[var(--line)]">—</span>
-      <span id="stepBadge3" class="step-badge">3</span> Solicitações
-    </div>
+  <!-- MAIN GRID (Formulário + Prévia A4 no PC) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 grid lg:grid-cols-[1fr_400px] gap-6 items-start">
 
-    <!-- STEP 1: Identificação -->
-    <section class="card p-5 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between flex-wrap gap-2">
-        <div class="flex items-center gap-2">
-          <span class="step-badge">1</span>
-          <h2 class="font-bold text-[var(--navy)]">Identificação da Unidade Escolar</h2>
+    <!-- COLUNA ESQUERDA: FORMULÁRIO -->
+    <div class="space-y-5 min-w-0">
+
+      <!-- STEP 1: CRACHÁ RECOLHÍVEL + FORMULÁRIO DA ESCOLA -->
+      <section class="card p-5 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="stepBadge1" class="step-badge">1</span>
+            <h2 class="font-bold text-[var(--navy)] text-sm sm:text-base">Identificação da Unidade Escolar</h2>
+          </div>
+          <button type="button" id="toggleSchoolEditBtn" onclick="toggleSchoolCard()" class="hidden text-xs font-semibold text-[var(--navy)] hover:underline cursor-pointer">
+            ✏️ Editar escola
+          </button>
         </div>
-        <button type="button" onclick="clearSavedSchool()" class="text-xs text-[var(--ink-soft)] hover:text-[var(--danger)] underline">
-          Trocar escola / Limpar memória
-        </button>
-      </div>
 
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div class="relative" id="schoolDropdownWrapper">
-          <label class="field-label">Escola Municipal <span class="text-[var(--danger)]">*</span></label>
-          <div class="relative mt-1">
-            <input type="text" id="schoolSearchInput" class="w-full pr-8 cursor-text" placeholder="Pesquise ou selecione a escola..." autocomplete="off">
-            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        <!-- MODO COMPACTO (CRACHÁ) -->
+        <div id="schoolBadgeView" class="hidden p-3.5 rounded-xl bg-[var(--surface-muted)] border border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div id="badgeSchoolName" class="font-bold text-sm text-[var(--navy)] truncate"></div>
+            <div class="text-xs text-[var(--ink-soft)] mt-0.5">
+              Gestor(a): <strong id="badgeManagerName" class="text-[var(--ink)]"></strong>
+              <span id="badgePortariaWrap"> · Portaria: <strong id="badgePortaria" class="text-[var(--ink)]"></strong></span>
             </div>
           </div>
-          <div id="schoolDropdownList" class="absolute z-50 w-full mt-1 bg-white border border-[var(--line)] rounded-lg shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar"></div>
-          <div id="variantSelectorBlock" class="hidden mt-3 p-3 bg-[var(--surface-muted)] rounded-lg border border-[var(--line)]"></div>
-        </div>
-
-        <div>
-          <label class="field-label">Nome do(a) Gestor(a) <span class="text-[var(--danger)]">*</span></label>
-          <input id="managerInput" type="text" class="mt-1" placeholder="Nome completo">
-        </div>
-        <div>
-          <label class="field-label">Nº da Portaria do Gestor</label>
-          <input id="portariaInput" type="text" class="mt-1" placeholder="Ex: 123/2026">
-        </div>
-        <div>
-          <div class="flex items-center justify-between">
-            <label class="field-label text-[var(--navy)]">Nº do Memorando <span class="text-[var(--danger)]">*</span></label>
-            <span id="memoAutoHint" class="hidden text-[11px] text-[var(--consumo)] font-semibold">Sugerido automaticamente</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="text-[11px] font-bold uppercase text-[var(--ink-soft)]">Memo Nº</label>
+            <input id="memoNumberCompact" type="text" class="font-mono-num !w-20 !py-1 text-center font-bold text-sm" placeholder="001">
           </div>
-          <input id="memoNumberInput" type="text" class="font-mono-num mt-1 font-bold" placeholder="Ex: 001" autocomplete="off">
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 2: Categoria -->
-    <section class="card p-5 sm:p-6 space-y-4">
-      <div class="flex items-center gap-2">
-        <span class="step-badge">2</span>
-        <h2 class="font-bold text-[var(--navy)]">O que você precisa pedir? (Clique na opção)</h2>
-      </div>
-      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-    </section>
-
-    <!-- STEP 3: Itens ou Serviços -->
-    <section class="card p-5 sm:p-6 space-y-5">
-      <div class="flex items-center gap-2">
-        <span class="step-badge">3</span>
-        <h2 class="font-bold text-[var(--navy)]" id="step3Title">Itens da Solicitação</h2>
-      </div>
-
-      <div id="noCategoryNote" class="text-sm rounded-lg px-4 py-4 bg-[var(--surface-muted)] text-[var(--ink-soft)] text-center font-medium">
-        👆 Clique em uma das categorias acima (Passo 2) para ver os itens.
-      </div>
-
-      <div id="itemPickerBlock" class="hidden space-y-5">
-
-        <!-- BLOCO MERCADO (Produtos) -->
-        <div id="marketBlock" class="hidden space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <p class="text-xs font-bold uppercase tracking-wide text-[var(--ink-soft)]">Clique no (+) para escolher a quantidade:</p>
-            <input type="text" id="marketSearch" class="!w-full sm:!w-64 !py-1.5 text-sm" placeholder="🔎 Filtrar item...">
-          </div>
-          <div id="marketGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- BLOCO SERVIÇOS / T.I. (Com - e + de quantidade) -->
-        <div id="serviceBlock" class="hidden space-y-4">
-          <div id="tiModelAlert" class="hidden p-3.5 rounded-lg bg-[var(--danger-bg)] border border-red-200 space-y-2">
-            <label class="field-label text-[var(--danger)] block">⚠️ Marca e Modelo do Equipamento (Impressora, Scanner, Toner ou Tinta)*</label>
-            <input type="text" id="tiModelInput" class="border-[var(--danger)]" placeholder="Ex: Epson L3250, HP LaserJet M404...">
+        <!-- MODO COMPLETO (EDITÁVEL) -->
+        <div id="schoolFormView" class="grid sm:grid-cols-2 gap-4">
+          <div class="relative" id="schoolDropdownWrapper">
+            <label class="field-label">Escola Municipal <span class="text-[var(--danger)]">*</span></label>
+            <div class="relative mt-1">
+              <input type="text" id="schoolSearchInput" class="w-full pr-8 cursor-text" placeholder="Pesquise ou selecione a escola..." autocomplete="off">
+              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+              </div>
+            </div>
+            <div id="schoolDropdownList" class="absolute z-50 w-full mt-1 bg-[var(--surface)] border border-[var(--line)] rounded-lg shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar"></div>
+            <div id="variantSelectorBlock" class="hidden mt-3 p-3 bg-[var(--surface-muted)] rounded-lg border border-[var(--line)]"></div>
           </div>
 
           <div>
-            <p class="text-xs font-bold uppercase tracking-wide text-[var(--consumo)] mb-2">⚡ Clique no (+) para escolher a quantidade do serviço:</p>
-            <div id="quickServiceGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
+            <label class="field-label">Nome do(a) Gestor(a) <span class="text-[var(--danger)]">*</span></label>
+            <input id="managerInput" type="text" class="mt-1" placeholder="Nome completo">
           </div>
-        </div>
-
-        <!-- ADICIONAR AVULSO -->
-        <details class="pt-1" id="customDetails">
-          <summary class="text-sm font-semibold text-[var(--navy)] cursor-pointer select-none">
-            + Não achou na lista? Adicionar item / serviço digitando
-          </summary>
-          <div class="mt-3 p-4 bg-[#faf9f6] border border-[var(--line)] rounded-xl space-y-3">
-            <div class="grid sm:grid-cols-4 gap-3 items-end">
-              <div class="sm:col-span-2">
-                <label class="field-label" id="customNameLabel">Nome do Produto</label>
-                <input id="customName" type="text" class="mt-1" placeholder="Ex: Conserto de tomada">
-              </div>
-
-              <div id="customColorBlock" class="hidden">
-                <label class="field-label">Cor</label>
-                <select id="customColorSelect" class="mt-1">
-                  <option value="">(Nenhuma)</option>
-                  <option value="Azul">Azul</option>
-                  <option value="Preto">Preto</option>
-                  <option value="Vermelho">Vermelho</option>
-                  <option value="Verde">Verde</option>
-                  <option value="Amarelo">Amarelo</option>
-                  <option value="Branco">Branco</option>
-                </select>
-              </div>
-
-              <div id="customUnitBlock">
-                <label class="field-label">Unidade</label>
-                <select id="customUnitSelect" class="mt-1">
-                  <option value="Unidade">Unidade</option>
-                  <option value="Caixa">Caixa</option>
-                  <option value="Fardo">Fardo</option>
-                  <option value="Litro">Litro</option>
-                  <option value="Pacote">Pacote</option>
-                  <option value="Rolo">Rolo</option>
-                  <option value="Resma">Resma</option>
-                  <option value="Garrafão">Garrafão</option>
-                  <option value="Botijão">Botijão</option>
-                  <option value="Toner">Toner</option>
-                  <option value="Refil">Refil</option>
-                </select>
-              </div>
-
-              <div class="w-full">
-                <label class="field-label">Qtd.</label>
-                <input id="customQty" type="number" min="1" value="1" class="mt-1 w-full">
-              </div>
+          <div>
+            <label class="field-label">Nº da Portaria do Gestor</label>
+            <input id="portariaInput" type="text" class="mt-1" placeholder="Ex: 123/2026">
+          </div>
+          <div>
+            <div class="flex items-center justify-between">
+              <label class="field-label text-[var(--navy)]">Nº do Memorando <span class="text-[var(--danger)]">*</span></label>
+              <span id="memoAutoHint" class="hidden text-[10.5px] text-[var(--consumo)] font-semibold">Automático</span>
             </div>
-            <button id="addCustomItemBtn" class="btn btn-primary w-full sm:w-auto">Adicionar à Tabela</button>
+            <input id="memoNumberInput" type="text" class="font-mono-num mt-1 font-bold" placeholder="Ex: 001" autocomplete="off">
           </div>
-        </details>
-
-        <!-- TABELA RESUMO -->
-        <div id="itemsTableWrap" class="hidden pt-2 space-y-2">
-          <p class="text-xs font-bold uppercase tracking-wide text-[var(--navy)]">📋 Resumo do que vai sair no Memorando:</p>
-          <div class="overflow-x-auto">
-            <table class="items-table w-full border border-[var(--line)] rounded-lg overflow-hidden">
-              <thead class="bg-[var(--surface-muted)] text-left text-[var(--ink-soft)] uppercase text-[11px] tracking-wide">
-                <tr><th>Item / Serviço</th><th>Unidade</th><th>Qtd.</th><th></th></tr>
-              </thead>
-              <tbody id="itemsTableBody"></tbody>
-            </table>
+          <div class="sm:col-span-2 flex justify-between items-center pt-1">
+            <button type="button" onclick="clearSavedSchool()" class="text-xs text-[var(--ink-soft)] hover:text-[var(--danger)] underline cursor-pointer">Limpar dados salvos</button>
+            <button type="button" id="confirmSchoolBtn" onclick="collapseSchoolCard()" class="hidden btn btn-primary !py-1.5 text-xs">Salvar e recolher</button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ACTIONS + DEDO-DURO -->
-    <div class="card p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div id="statusHelper" class="text-sm font-medium"></div>
-      <div class="flex flex-wrap gap-3 w-full sm:w-auto justify-end">
-        <button id="clearFormBtn" class="btn btn-danger-ghost">Limpar Itens</button>
-        <button id="generateWordBtn" class="btn btn-gold text-base px-7 py-3 w-full sm:w-auto" disabled>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <!-- STEP 2: CATEGORIAS -->
+      <section class="card p-5 space-y-3">
+        <div class="flex items-center gap-2">
+          <span id="stepBadge2" class="step-badge">2</span>
+          <h2 class="font-bold text-[var(--navy)] text-sm sm:text-base">O que você precisa pedir?</h2>
+        </div>
+        <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </section>
+
+      <!-- STEP 3: ITENS / SERVIÇOS -->
+      <section class="card p-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <span id="stepBadge3" class="step-badge">3</span>
+          <h2 class="font-bold text-[var(--navy)] text-sm sm:text-base" id="step3Title">Itens da Solicitação</h2>
+        </div>
+
+        <div id="noCategoryNote" class="text-sm rounded-lg px-4 py-4 bg-[var(--surface-muted)] text-[var(--ink-soft)] text-center font-medium">
+          👆 Clique em uma das categorias acima (Passo 2) para ver os itens.
+        </div>
+
+        <div id="itemPickerBlock" class="hidden space-y-4">
+
+          <!-- MERCADO (PRODUTOS) -->
+          <div id="marketBlock" class="hidden space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <p class="text-xs font-bold uppercase tracking-wide text-[var(--ink-soft)]">Clique no (+) para escolher a quantidade:</p>
+              <input type="text" id="marketSearch" class="!w-full sm:!w-56 !py-1.5 text-sm" placeholder="🔎 Filtrar item...">
+            </div>
+            <div id="marketGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- SERVIÇOS / T.I. -->
+          <div id="serviceBlock" class="hidden space-y-3">
+            <div id="tiModelAlert" class="hidden p-3 rounded-lg bg-[var(--danger-bg)] border border-red-400/40 space-y-1.5">
+              <label class="field-label text-[var(--danger)] block">⚠️ Marca e Modelo do Equipamento (Impressora, Scanner, Toner ou Tinta)*</label>
+              <input type="text" id="tiModelInput" class="border-[var(--danger)]" placeholder="Ex: Epson L3250, HP LaserJet M404...">
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-[var(--consumo)] mb-2">⚡ Clique no (+) para escolher a quantidade:</p>
+              <div id="quickServiceGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- AVULSO -->
+          <details class="pt-1" id="customDetails">
+            <summary class="text-sm font-semibold text-[var(--navy)] cursor-pointer select-none">
+              + Não achou na lista? Adicionar digitando
+            </summary>
+            <div class="mt-3 p-4 bg-[var(--surface-muted)] border border-[var(--line)] rounded-xl space-y-3">
+              <div class="grid sm:grid-cols-4 gap-3 items-end">
+                <div class="sm:col-span-2">
+                  <label class="field-label" id="customNameLabel">Nome do Produto</label>
+                  <input id="customName" type="text" class="mt-1" placeholder="Ex: Conserto de tomada">
+                </div>
+                <div id="customColorBlock" class="hidden">
+                  <label class="field-label">Cor</label>
+                  <select id="customColorSelect" class="mt-1">
+                    <option value="">(Nenhuma)</option>
+                    <option value="Azul">Azul</option><option value="Preto">Preto</option>
+                    <option value="Vermelho">Vermelho</option><option value="Verde">Verde</option>
+                    <option value="Amarelo">Amarelo</option><option value="Branco">Branco</option>
+                  </select>
+                </div>
+                <div id="customUnitBlock">
+                  <label class="field-label">Unidade</label>
+                  <select id="customUnitSelect" class="mt-1">
+                    <option value="Unidade">Unidade</option><option value="Caixa">Caixa</option>
+                    <option value="Fardo">Fardo</option><option value="Litro">Litro</option>
+                    <option value="Pacote">Pacote</option><option value="Rolo">Rolo</option>
+                    <option value="Resma">Resma</option><option value="Garrafão">Garrafão</option>
+                    <option value="Botijão">Botijão</option><option value="Toner">Toner</option><option value="Refil">Refil</option>
+                  </select>
+                </div>
+                <div class="w-full">
+                  <label class="field-label">Qtd.</label>
+                  <input id="customQty" type="number" min="1" value="1" class="mt-1 w-full">
+                </div>
+              </div>
+              <button id="addCustomItemBtn" class="btn btn-primary w-full sm:w-auto">Adicionar à Tabela</button>
+            </div>
+          </details>
+
+          <!-- TABELA RESUMO -->
+          <div id="itemsTableWrap" class="hidden pt-2 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wide text-[var(--navy)]">📋 Itens selecionados:</p>
+            <div class="overflow-x-auto">
+              <table class="items-table w-full border border-[var(--line)] rounded-lg overflow-hidden">
+                <thead class="bg-[var(--surface-muted)] text-left text-[var(--ink-soft)] uppercase text-[11px] tracking-wide">
+                  <tr><th>Item / Serviço</th><th>Unidade</th><th>Qtd.</th><th></th></tr>
+                </thead>
+                <tbody id="itemsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- COLUNA DIREITA: PRÉVIA A4 AO VIVO (Visível no PC) -->
+    <aside class="hidden lg:block sticky top-5 space-y-2">
+      <div class="flex items-center justify-between px-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink-soft)]">📄 Prévia ao vivo do documento</span>
+        <span id="previewModelTag" class="text-[11px] font-mono-num text-[var(--navy)] font-semibold"></span>
+      </div>
+      <div class="a4-paper" id="a4Preview"></div>
+    </aside>
+  </main>
+
+  <!-- BARRA FIXA EMBAIXO (STICKY) -->
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[var(--surface)]/95 backdrop-blur border-t border-[var(--line)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+      <div id="statusHelper" class="text-xs sm:text-sm font-medium text-center sm:text-left"></div>
+      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+        <button id="clearFormBtn" class="btn btn-danger-ghost !py-2 text-xs sm:text-sm">Limpar</button>
+        <button id="generateWordBtn" class="btn btn-gold !py-2.5 px-6 text-sm sm:text-base flex-1 sm:flex-none" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Gerar e Baixar Memorando
         </button>
       </div>
     </div>
-  </main>
+  </div>
+
+  <!-- MODAL HISTÓRICO -->
+  <div id="historyModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4">
+    <div class="card w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="header-bar p-4 flex justify-between items-center">
+        <h3 class="font-bold text-base">🕘 Últimos Memorandos Gerados</h3>
+        <button onclick="closeHistoryModal()" class="text-white/80 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div id="historyList" class="p-4 space-y-2.5 max-h-96 overflow-y-auto custom-scrollbar"></div>
+      <div class="p-3 border-t border-[var(--line)] flex justify-between items-center bg-[var(--surface-muted)]">
+        <button onclick="clearHistory()" class="text-xs text-[var(--danger)] hover:underline cursor-pointer">Limpar histórico</button>
+        <button onclick="closeHistoryModal()" class="btn btn-ghost !py-1.5 text-xs">Fechar</button>
+      </div>
+    </div>
+  </div>
 
 <script>
 const SCHOOLS = [
@@ -437,13 +514,118 @@ const $ = (id) => document.getElementById(id);
 
 let state = { school: "", manager: "", portaria: "", memoNumber: "", category: "", items: [] };
 let currentSchoolObj = null;
+let schoolCollapsed = false;
 
-function init(){
+function init() {
+  initDarkMode();
   setupSchoolDropdown();
   renderCategoryGrid();
   loadSavedData();
+  updateHistoryBadge();
   bindEvents();
   updateProgress();
+}
+
+// ==========================================
+// TOAST NOTIFICATIONS
+// ==========================================
+function showToast(msg, type = "info") {
+  const el = document.createElement("div");
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  $("toastContainer").appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = "0";
+    el.style.transition = "opacity .25s";
+    setTimeout(() => el.remove(), 260);
+  }, 3200);
+}
+
+// ==========================================
+// DARK MODE
+// ==========================================
+function initDarkMode() {
+  if (localStorage.getItem("semed_dark") === "1") {
+    document.body.classList.add("dark");
+    $("darkModeBtn").textContent = "☀️ Claro";
+  }
+}
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle("dark");
+  localStorage.setItem("semed_dark", isDark ? "1" : "0");
+  $("darkModeBtn").textContent = isDark ? "☀️ Claro" : "🌙 Escuro";
+}
+
+// ==========================================
+// HISTÓRICO (ÚLTIMOS 5)
+// ==========================================
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem("semed_history") || "[]"); }
+  catch { return []; }
+}
+function saveToHistory(entry) {
+  const hist = getHistory();
+  hist.unshift(entry);
+  localStorage.setItem("semed_history", JSON.stringify(hist.slice(0, 5)));
+  updateHistoryBadge();
+}
+function updateHistoryBadge() {
+  $("historyCount").textContent = getHistory().length;
+}
+function openHistoryModal() {
+  const list = $("historyList");
+  const hist = getHistory();
+  if (hist.length === 0) {
+    list.innerHTML = '<p class="text-sm text-[var(--ink-soft)] text-center py-6">Nenhum memorando gerado ainda neste computador.</p>';
+  } else {
+    list.innerHTML = hist.map(h => `
+      <div class="p-3 rounded-lg bg-[var(--surface-muted)] border border-[var(--line)]">
+        <div class="flex justify-between items-center text-xs">
+          <span class="font-mono-num font-bold text-[var(--navy)]">MEMO Nº ${h.memo}</span>
+          <span class="text-[var(--ink-soft)]">${h.date}</span>
+        </div>
+        <div class="font-semibold text-sm mt-1">${h.assunto}</div>
+        <div class="text-xs text-[var(--ink-soft)] mt-0.5 truncate">${h.school}</div>
+      </div>
+    `).join("");
+  }
+  $("historyModal").classList.remove("hidden");
+}
+function closeHistoryModal() { $("historyModal").classList.add("hidden"); }
+function clearHistory() {
+  localStorage.removeItem("semed_history");
+  updateHistoryBadge();
+  openHistoryModal();
+  showToast("Histórico limpo.", "info");
+}
+
+// ==========================================
+// CRACHÁ RECOLHÍVEL (STEP 1)
+// ==========================================
+function collapseSchoolCard() {
+  if (!state.school || !state.manager.trim()) return;
+  schoolCollapsed = true;
+  $("schoolFormView").classList.add("hidden");
+  $("schoolBadgeView").classList.remove("hidden");
+  $("toggleSchoolEditBtn").classList.remove("hidden");
+  syncBadgeText();
+}
+function toggleSchoolCard() {
+  schoolCollapsed = !schoolCollapsed;
+  if (schoolCollapsed) collapseSchoolCard();
+  else {
+    $("schoolBadgeView").classList.add("hidden");
+    $("schoolFormView").classList.remove("hidden");
+    $("toggleSchoolEditBtn").classList.add("hidden");
+    $("confirmSchoolBtn").classList.remove("hidden");
+  }
+}
+function syncBadgeText() {
+  $("badgeSchoolName").textContent = state.school;
+  $("badgeManagerName").textContent = state.manager;
+  $("badgePortaria").textContent = state.portaria || "—";
+  $("badgePortariaWrap").classList.toggle("hidden", !state.portaria);
+  $("memoNumberCompact").value = state.memoNumber;
 }
 
 // ==========================================
@@ -452,7 +634,6 @@ function init(){
 function numeroPorExtenso(n, feminino = false) {
   n = parseInt(n, 10);
   if (isNaN(n) || n <= 0) return "";
-
   const uMasc = ["", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
   const uFem  = ["", "uma", "duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove"];
   const dez   = ["dez", "onze", "doze", "treze", "quatorze", "quinze", "dezesseis", "dezessete", "dezoito", "dezenove"];
@@ -465,38 +646,39 @@ function numeroPorExtenso(n, feminino = false) {
 
   const u = feminino ? uFem : uMasc;
   const c = feminino ? cFem : cMasc;
-
-  const centena = Math.floor(n / 100);
-  const resto = n % 100;
-  const dezena = Math.floor(resto / 10);
-  const unidade = resto % 10;
+  const centena = Math.floor(n / 100), resto = n % 100, dezena = Math.floor(resto / 10), unidade = resto % 10;
 
   let partes = [];
   if (centena > 0) partes.push(c[centena]);
-  if (resto >= 10 && resto <= 19) {
-    partes.push(dez[resto - 10]);
-  } else {
+  if (resto >= 10 && resto <= 19) partes.push(dez[resto - 10]);
+  else {
     if (dezena > 0) partes.push(dezenas[dezena]);
     if (unidade > 0) partes.push(u[unidade]);
   }
   return partes.join(" e ");
 }
 
-function isUnidadeFeminina(u) {
-  const s = (u || "").toUpperCase();
-  return ["UNIDADE", "CAIXA", "RESMA"].includes(s);
+function isUnidadeFeminina(u) { return ["UNIDADE", "CAIXA", "RESMA"].includes((u || "").toUpperCase()); }
+
+function formatPlural(u, q) {
+  if (q <= 1) return u.toUpperCase();
+  let str = u.toUpperCase();
+  if (str === 'GARRAFÃO') return 'GARRAFÕES';
+  if (str === 'BOTIJÃO' || str === 'GALÃO') return str.replace('ÃO', 'ÕES');
+  if (str === 'RESMA') return 'RESMAS';
+  if (str === 'REFIL') return 'REFIS';
+  if (str === 'SERVIÇO') return 'SERVIÇOS';
+  if (!str.endsWith('S')) return str + 'S';
+  return str;
 }
 
 function formatQtdExtenso(q, unit) {
   q = parseInt(q, 10) || 1;
-  const numPad = String(q).padStart(2, "0");
-  const fem = isUnidadeFeminina(unit);
-  const ext = numeroPorExtenso(q, fem);
-  return `${numPad} (${ext}) ${formatPlural(unit, q)}`;
+  return `${String(q).padStart(2, "0")} (${numeroPorExtenso(q, isUnidadeFeminina(unit))}) ${formatPlural(unit, q)}`;
 }
 
 // ==========================================
-// MEMÓRIA AUTOMÁTICA (LocalStorage)
+// MEMÓRIA AUTOMÁTICA
 // ==========================================
 function saveSchoolData() {
   if (currentSchoolObj) {
@@ -506,7 +688,6 @@ function saveSchoolData() {
   }
   localStorage.setItem("semed_manager", state.manager);
   localStorage.setItem("semed_portaria", state.portaria);
-  $("savedBadge").classList.remove("hidden");
 }
 
 function loadSavedData() {
@@ -516,23 +697,24 @@ function loadSavedData() {
   const savedPortaria = localStorage.getItem("semed_portaria");
   const lastMemo = localStorage.getItem("semed_last_memo");
 
+  if (lastMemo) {
+    const num = parseInt(lastMemo.replace(/\D/g, ""), 10);
+    if (!isNaN(num)) {
+      const nextMemo = String(num + 1).padStart(3, "0");
+      $("memoNumberInput").value = nextMemo;
+      $("memoNumberCompact").value = nextMemo;
+      state.memoNumber = nextMemo;
+      $("memoAutoHint").classList.remove("hidden");
+    }
+  }
+
   if (savedSchool) {
     const found = SCHOOLS.find(s => s.name === savedSchool);
     if (found) {
       applySchoolSelection(found, savedVar, false);
       if (savedManager !== null) { $("managerInput").value = savedManager; state.manager = savedManager; }
       if (savedPortaria !== null) { $("portariaInput").value = savedPortaria; state.portaria = savedPortaria; }
-      $("savedBadge").classList.remove("hidden");
-    }
-  }
-
-  if (lastMemo) {
-    const num = parseInt(lastMemo.replace(/\D/g, ""), 10);
-    if (!isNaN(num)) {
-      const nextMemo = String(num + 1).padStart(3, "0");
-      $("memoNumberInput").value = nextMemo;
-      state.memoNumber = nextMemo;
-      $("memoAutoHint").classList.remove("hidden");
+      if (state.school && state.manager.trim()) collapseSchoolCard();
     }
   }
 }
@@ -545,7 +727,13 @@ function clearSavedSchool() {
   currentSchoolObj = null;
   state.school = ""; state.manager = ""; state.portaria = "";
   $("schoolSearchInput").value = ""; $("managerInput").value = ""; $("portariaInput").value = "";
-  $("variantSelectorBlock").classList.add("hidden"); $("savedBadge").classList.add("hidden");
+  $("variantSelectorBlock").classList.add("hidden");
+  $("confirmSchoolBtn").classList.add("hidden");
+  schoolCollapsed = false;
+  $("schoolBadgeView").classList.add("hidden");
+  $("schoolFormView").classList.remove("hidden");
+  $("toggleSchoolEditBtn").classList.add("hidden");
+  showToast("Dados da escola limpos.", "info");
   updateProgress();
 }
 
@@ -574,6 +762,7 @@ function applySchoolSelection(s, variantIdx = 0, autoSave = true) {
     $("managerInput").value = s.director;
     state.manager = s.director;
     if (autoSave) saveSchoolData();
+    $("confirmSchoolBtn").classList.remove("hidden");
     updateProgress();
   }
 }
@@ -585,12 +774,12 @@ function setupSchoolDropdown() {
     const filtered = SCHOOLS.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()));
     filtered.forEach(s => {
       const div = document.createElement("div");
-      div.className = "px-4 py-2 text-sm hover:bg-[var(--surface-muted)] cursor-pointer border-b border-gray-100 last:border-0 truncate";
+      div.className = "px-4 py-2 text-sm hover:bg-[var(--hover-bg)] cursor-pointer border-b border-[var(--line)] last:border-0 truncate";
       div.textContent = s.name;
       div.onclick = () => applySchoolSelection(s, 0, true);
       schoolList.appendChild(div);
     });
-    if (filtered.length === 0) schoolList.innerHTML = '<div class="px-4 py-3 text-sm text-gray-400">Nenhuma escola encontrada...</div>';
+    if (filtered.length === 0) schoolList.innerHTML = '<div class="px-4 py-3 text-sm text-[var(--ink-soft)]">Nenhuma escola encontrada...</div>';
   }
   schoolInput.addEventListener("click", () => { renderSchoolList(""); schoolList.classList.remove("hidden"); });
   schoolInput.addEventListener("input", (e) => {
@@ -607,6 +796,7 @@ function selectVariant(index, autoSave = true) {
   $("managerInput").value = v.director;
   state.manager = v.director;
   if (autoSave) saveSchoolData();
+  $("confirmSchoolBtn").classList.remove("hidden");
   updateProgress();
 }
 
@@ -620,7 +810,7 @@ function renderCategoryGrid() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `cat-btn ${state.category === c.value ? 'active' : ''}`;
-    btn.innerHTML = `<span class="text-2xl">${c.icon}</span><span class="text-xs sm:text-sm font-bold text-[var(--navy)]">${c.label}</span>`;
+    btn.innerHTML = `<span class="text-2xl">${c.icon}</span><span class="text-xs font-bold text-[var(--navy)]">${c.label}</span>`;
     btn.onclick = () => selectCategory(c.value);
     grid.appendChild(btn);
   });
@@ -632,7 +822,6 @@ function selectCategory(newVal) {
     if (!confirm("Trocar de categoria vai limpar os itens já escolhidos. Continuar?")) return;
     state.items = [];
   }
-
   state.category = newVal;
   renderCategoryGrid();
 
@@ -657,13 +846,12 @@ function selectCategory(newVal) {
     $("marketSearch").value = "";
     renderMarketGrid();
   }
-
   renderItemsTable();
   updateProgress();
 }
 
 // ==========================================
-// MERCADO (PRODUTOS)
+// MERCADO & SERVIÇOS (STEP 3)
 // ==========================================
 function renderMarketGrid(filter = "") {
   const grid = $("marketGrid");
@@ -681,7 +869,7 @@ function renderMarketGrid(filter = "") {
     div.className = `market-item ${qty > 0 ? 'has-qty' : ''}`;
     div.innerHTML = `
       <div class="min-w-0 flex-1">
-        <div class="font-semibold text-sm text-[var(--ink)] truncate">${c.name}</div>
+        <div class="font-semibold text-sm truncate">${c.name}</div>
         <div class="flex items-center gap-2 mt-0.5">
           <span class="text-xs text-[var(--ink-soft)]">${c.unit}</span>
           ${c.hasColor ? `
@@ -708,31 +896,22 @@ function changeMarketQty(baseName, unit, colorSelectId, delta) {
   const color = colorSelectId && $(colorSelectId) ? $(colorSelectId).value : "";
   const fullName = color ? `${baseName} - ${color.toUpperCase()}` : baseName;
   const idx = state.items.findIndex(it => it.name === fullName);
-
-  if (idx === -1 && delta > 0) {
-    state.items.push({ name: fullName, unit: unit, qty: 1 });
-  } else if (idx !== -1) {
+  if (idx === -1 && delta > 0) state.items.push({ name: fullName, unit: unit, qty: 1 });
+  else if (idx !== -1) {
     state.items[idx].qty += delta;
     if (state.items[idx].qty <= 0) state.items.splice(idx, 1);
   }
-
   renderMarketGrid($("marketSearch").value);
   renderItemsTable();
   updateProgress();
 }
 
-// ==========================================
-// SERVIÇOS / T.I. COM - E +
-// ==========================================
 function renderQuickServices() {
   const grid = $("quickServiceGrid");
   grid.innerHTML = "";
   const list = QUICK_SERVICES[state.category] || [];
-
   list.forEach((srv, i) => {
-    const matchingItems = state.items.filter(it => it.baseName === srv.name);
-    const totalQty = matchingItems.reduce((acc, it) => acc + (parseInt(it.qty) || 0), 0);
-
+    const totalQty = state.items.filter(it => it.baseName === srv.name).reduce((a, it) => a + (parseInt(it.qty) || 0), 0);
     const div = document.createElement("div");
     div.className = `market-item ${totalQty > 0 ? 'has-qty' : ''}`;
     div.innerHTML = `
@@ -758,9 +937,8 @@ function changeServiceQty(index, delta) {
   const model = state.category === 'ti' ? $("tiModelInput").value.trim() : "";
 
   if (delta > 0 && state.category === 'ti' && srv.needsModel && !model) {
-    const existingAny = state.items.find(it => it.baseName === srv.name);
-    if (!existingAny) {
-      alert("Preencha primeiro a Marca e Modelo do equipamento na caixa vermelha acima!");
+    if (!state.items.find(it => it.baseName === srv.name)) {
+      showToast("⚠️ Preencha a Marca e Modelo na caixa vermelha primeiro!", "error");
       $("tiModelInput").focus();
       return;
     }
@@ -770,25 +948,19 @@ function changeServiceQty(index, delta) {
   let idx = state.items.findIndex(it => it.name === targetName);
   if (idx === -1) idx = state.items.findIndex(it => it.baseName === srv.name);
 
-  if (idx === -1 && delta > 0) {
-    state.items.push({ name: targetName, baseName: srv.name, unit: srv.unit || "Serviço", qty: 1 });
-  } else if (idx !== -1) {
+  if (idx === -1 && delta > 0) state.items.push({ name: targetName, baseName: srv.name, unit: srv.unit || "Serviço", qty: 1 });
+  else if (idx !== -1) {
     state.items[idx].qty += delta;
     if (state.items[idx].qty <= 0) state.items.splice(idx, 1);
   }
-
   renderQuickServices();
   renderItemsTable();
   updateProgress();
 }
 
-// ==========================================
-// AVULSO & TABELA
-// ==========================================
 function onAddCustomItem() {
   let name = $("customName").value.trim();
   if (!name) return;
-
   const isSrvOrTi = state.category === 'servico' || state.category === 'ti';
   let qtyVal = parseInt($("customQty").value, 10);
   if (isNaN(qtyVal) || qtyVal <= 0) qtyVal = 1;
@@ -797,28 +969,19 @@ function onAddCustomItem() {
     const color = $("customColorSelect").value;
     if (color) name += ` - ${color.toUpperCase()}`;
   }
-
   if (state.category === 'ti') {
     const low = name.toLowerCase();
     if (low.includes("toner") || low.includes("tinta") || low.includes("impressora") || low.includes("scanner")) {
       const model = $("tiModelInput").value.trim();
-      if (!model) {
-        alert("Preencha a Marca e Modelo do equipamento na caixa vermelha!");
-        $("tiModelInput").focus();
-        return;
-      }
+      if (!model) { showToast("⚠️ Preencha a Marca e Modelo do equipamento!", "error"); $("tiModelInput").focus(); return; }
       name += ` (${model})`;
     }
   }
 
-  const unit = isSrvOrTi ? "Serviço" : $("customUnitSelect").value;
-  state.items.push({ name: name.toUpperCase(), unit, qty: qtyVal });
-
-  $("customName").value = "";
-  $("customQty").value = "1";
+  state.items.push({ name: name.toUpperCase(), unit: isSrvOrTi ? "Serviço" : $("customUnitSelect").value, qty: qtyVal });
+  $("customName").value = ""; $("customQty").value = "1";
   renderItemsTable();
-  if (!isSrvOrTi) renderMarketGrid($("marketSearch").value);
-  else renderQuickServices();
+  if (isSrvOrTi) renderQuickServices(); else renderMarketGrid($("marketSearch").value);
   updateProgress();
 }
 
@@ -843,21 +1006,171 @@ function renderItemsTable() {
   body.innerHTML = "";
   if (state.items.length === 0) { wrap.classList.add("hidden"); return; }
   wrap.classList.remove("hidden");
-
   state.items.forEach((it, idx) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td class="font-medium">${it.name}</td>
       <td>${it.unit}</td>
-      <td><input type="number" min="1" value="${it.qty}" class="!w-20 !py-1" onchange="updateItemQty(${idx}, this.value)"></td>
-      <td class="text-right"><button type="button" onclick="removeItem(${idx})" class="text-[var(--danger)] text-xs font-bold uppercase hover:underline">Remover</button></td>
+      <td><input type="number" min="1" value="${it.qty}" class="!w-16 !py-1" onchange="updateItemQty(${idx}, this.value)"></td>
+      <td class="text-right"><button type="button" onclick="removeItem(${idx})" class="text-[var(--danger)] text-xs font-bold uppercase hover:underline cursor-pointer">Remover</button></td>
     `;
     body.appendChild(tr);
   });
 }
 
 // ==========================================
-// DEDO-DURO & PROGRESSO
+// MONTAGEM DE DADOS DO DOCUMENTO (COMPARTILHADA ENTRE PRÉVIA E WORD)
+// ==========================================
+function buildDocData() {
+  const isTI = state.category === 'ti';
+  const isSrv = state.category === 'servico';
+  const h = new Date();
+  const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+
+  let limpo = (state.school || "").replace(/E\.M\.E\.B\.\s*/gi, '').replace(/EMEB\s*/gi, '').replace(/I\.E\.I\s*/gi, '').replace(/Prof\.\s*/gi, '').replace(/Cônego\s*/gi, '').replace(/Dom\s*/gi, '').replace(/Professora\s*/gi, '');
+  let sigla = "";
+  limpo.split(/[\s\(\)]+/).forEach(p => {
+    if (!['de', 'da', 'do', 'das', 'dos', 'e', '-'].includes(p.toLowerCase()) && p.length > 0) sigla += p[0].toUpperCase();
+  });
+
+  let assuntoTxt = "—";
+  if ((isSrv || isTI) && state.items.length > 0) {
+    assuntoTxt = state.items[0].name.toUpperCase();
+  } else if (state.category) {
+    const mapAssunto = {
+      limpeza: 'MATERIAIS DE LIMPEZA', expediente: 'MATERIAIS DE EXPEDIENTE',
+      permanente: 'MATERIAIS PERMANENTES', cozinha: 'UTENSÍLIOS DE COZINHA',
+      agua: 'FORNECIMENTO DE ÁGUA', gas: 'FORNECIMENTO DE GÁS'
+    };
+    assuntoTxt = mapAssunto[state.category] || 'MATERIAIS';
+  }
+
+  const itensWord = state.items.map((it, idx) => {
+    const numStr = String(idx + 1).padStart(2, '0');
+    const prodStr = (it.name || '').toUpperCase();
+    const q = parseInt(it.qty, 10) || 1;
+    const u = it.unit || (isSrv || isTI ? 'SERVIÇO' : 'UNIDADE');
+    const qtdStr = formatQtdExtenso(q, u);
+    return { NUM: numStr, PRODUTO: prodStr, PRODUTOS: prodStr, APARELHO: prodStr, QTD: qtdStr, QUANTIDADE: qtdStr };
+  });
+
+  let srvSolicitacao = "MANUTENÇÃO", srvDetalhe = "";
+  if (isSrv && state.items.length > 0) {
+    const partesDetalhe = state.items.map(it => {
+      const q = parseInt(it.qty, 10) || 1;
+      const numPad = String(q).padStart(2, '0');
+      const low = it.name.toLowerCase();
+      if (low.includes("ar condicionado") || low.includes("ar-condicionado")) return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "ARES-CONDICIONADOS" : "AR-CONDICIONADO"}`;
+      if (low.includes("ventilador")) return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "VENTILADORES" : "VENTILADOR"}`;
+      if (low.includes("geladeira")) return `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "GELADEIRAS" : "GELADEIRA"}`;
+      const u = it.unit || "SERVIÇO";
+      return state.items.length === 1
+        ? `${numPad} (${numeroPorExtenso(q, isUnidadeFeminina(u))}) ${formatPlural(u, q)}`
+        : `${numPad} (${numeroPorExtenso(q, isUnidadeFeminina(u))}) ${formatPlural(u, q)} DE ${it.name.toUpperCase()}`;
+    });
+    if (state.items.length === 1) {
+      const low0 = state.items[0].name.toLowerCase();
+      srvSolicitacao = (low0.includes("ar condicionado") || low0.includes("ar-condicionado") || low0.includes("ventilador") || low0.includes("geladeira")) ? "MANUTENÇÃO" : state.items[0].name.toUpperCase();
+    }
+    srvDetalhe = partesDetalhe.join(", ");
+  }
+
+  let tiServico = "MANUTENÇÃO", tiDao = "DE", tiAparelho = "EQUIPAMENTOS DE T.I.";
+  if (isTI && state.items.length > 0) {
+    const firstIt = state.items[0];
+    const q = parseInt(firstIt.qty, 10) || 1;
+    const numPad = String(q).padStart(2, '0');
+    const first = firstIt.name.toLowerCase();
+    const modelMatch = firstIt.name.match(/\(([^)]+)\)/);
+    const modelSuffix = modelMatch ? ` (${modelMatch[1].toUpperCase()})` : "";
+
+    if (first.includes("cpu")) { tiServico = "MANUTENÇÃO"; tiAparelho = `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "CPUS" : "CPU"}`; }
+    else if (first.includes("impressora")) { tiServico = "MANUTENÇÃO"; tiAparelho = `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "IMPRESSORAS" : "IMPRESSORA"}${modelSuffix}`; }
+    else if (first.includes("scanner")) { tiServico = "MANUTENÇÃO"; tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "SCANNERS" : "SCANNER"}${modelSuffix}`; }
+    else if (first.includes("toner")) { tiServico = "TROCA"; tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "TONERS" : "TONER"}${modelSuffix}`; }
+    else if (first.includes("tinta") || first.includes("refil")) { tiServico = "REABASTECIMENTO"; tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "REFIS DE TINTA" : "REFIL DE TINTA"}${modelSuffix}`; }
+    else { tiServico = "REALIZAÇÃO"; tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${firstIt.name.toUpperCase()}`; }
+  }
+
+  const formatMemo = (state.memoNumber || "000").trim().replace(/^\d+/, m => m.padStart(2, '0'));
+  const fileName = isTI ? 'MODELO_MEMORANDO_TI.docx'
+                 : isSrv ? 'MODELO_MEMORANDO_SERVICOS.docx'
+                 : (state.items.length <= 7 ? 'MODELO_MEMORANDO_PRODUTOS_CURTO.docx' : 'MODELO_MEMORANDO_PRODUTOS_GRANDE.docx');
+
+  return {
+    fileName, isTI, isSrv,
+    ano: h.getFullYear(),
+    payload: {
+      "NÚMERO MEMORANDO": formatMemo,
+      "SIGLA ESCOLA": sigla || "ESC",
+      "DIA": h.getDate().toString().padStart(2, '0'),
+      "MÊS": meses[h.getMonth()],
+      "NOME DA ESCOLA": state.school || "[SELECIONE A ESCOLA]",
+      "NOME GESTOR(A)": (state.manager || "[NOME DO GESTOR]").toUpperCase(),
+      "NUMERO DE PORTARIA": state.portaria,
+      "SOLICITAÇÃO": assuntoTxt,
+      "SOLICITAÇÃO DESEJADA": srvSolicitacao,
+      "DETALHE PARA SOLICITAÇÃO": srvDetalhe,
+      "ESPACO_EXTRA": state.items.length <= 7 ? "\n".repeat(7 - state.items.length) : "",
+      "SERVICO": tiServico,
+      "DA(O)": tiDao,
+      "APARELHO": tiAparelho,
+      "itens": itensWord
+    }
+  };
+}
+
+// ==========================================
+// PRÉVIA A4 AO VIVO
+// ==========================================
+function renderPreview() {
+  const { fileName, isTI, isSrv, ano, payload: p } = buildDocData();
+  $("previewModelTag").textContent = state.category ? fileName.replace("MODELO_MEMORANDO_", "").replace(".docx", "") : "";
+
+  let corpoHtml = "";
+  if (state.items.length === 0) {
+    corpoHtml = `<p class="text-gray-400 italic my-6 text-center">Os itens ou serviços escolhidos aparecerão aqui em tempo real...</p>`;
+  } else if (isTI) {
+    corpoHtml = `<p class="indent-6 text-justify my-4">Venho através deste solicitar de Vossa Senhoria, que seja realizada a <strong>${p["SERVICO"]} ${p["DA(O)"]} ${p["APARELHO"]}</strong> pertencente a ${p["NOME DA ESCOLA"]}. Encaminho para a SECRETARIA MUNICIPAL DE EDUCAÇÃO para as devidas providências.</p>`;
+  } else if (isSrv) {
+    corpoHtml = `<p class="indent-6 text-justify my-4">Venho solicitar a Vossa Senhoria que seja realizada a <strong>${p["SOLICITAÇÃO DESEJADA"]}</strong> para <strong>${p["DETALHE PARA SOLICITAÇÃO"]}</strong>, pertencentes a ${p["NOME DA ESCOLA"]}, para atender às necessidades da mesma. Encaminho para a SECRETARIA MUNICIPAL DE EDUCAÇÃO para as devidas providências.</p>`;
+  } else {
+    const rows = p.itens.map(i => `<tr><td class="border border-gray-400 px-1.5 py-0.5 text-center">${i.NUM}</td><td class="border border-gray-400 px-1.5 py-0.5">${i.PRODUTO}</td><td class="border border-gray-400 px-1.5 py-0.5">${i.QTD}</td></tr>`).join("");
+    corpoHtml = `
+      <p class="indent-6 text-justify my-3">Venho por meio deste solicitar de Vossa Senhoria os seguintes itens para atender às necessidades desta unidade escolar:</p>
+      <table class="w-full border-collapse text-[11px] my-3">
+        <thead><tr class="bg-gray-100"><th class="border border-gray-400 px-1.5 py-1 w-8">Nº</th><th class="border border-gray-400 px-1.5 py-1 text-left">ITEM</th><th class="border border-gray-400 px-1.5 py-1 text-left">QUANTIDADE</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  $("a4Preview").innerHTML = `
+    <div class="text-center border-b border-blue-900/40 pb-2 mb-3">
+      <div class="font-bold text-[11px] text-gray-600">ESTADO DO MARANHÃO · PREFEITURA DE BOM JARDIM</div>
+      <div class="font-bold text-[11px] text-gray-500">SECRETARIA MUNICIPAL DE EDUCAÇÃO</div>
+    </div>
+    <div class="flex justify-between text-[11.5px] mb-3">
+      <div>MEMORANDO Nº <strong>${p["NÚMERO MEMORANDO"]}/${ano}</strong> – ${p["SIGLA ESCOLA"]}/BJ/MA</div>
+    </div>
+    <div class="text-right text-[11.5px] mb-3">Bom Jardim – MA, ${p["DIA"]} de ${p["MÊS"]} de ${ano}.</div>
+    <div class="space-y-0.5 mb-3">
+      <div><strong>Da:</strong> ${p["NOME DA ESCOLA"]}</div>
+      <div><strong>Para:</strong> Secretaria Municipal de Educação</div>
+    </div>
+    <div class="mb-3"><strong>Assunto:</strong> <span class="underline">SOLICITAÇÃO DE ${p["SOLICITAÇÃO"]}</span></div>
+    <div class="mb-2">Prezada Senhora,</div>
+    ${corpoHtml}
+    <div class="mt-4 mb-8">Atenciosamente,</div>
+    <div class="text-center pt-4">
+      <div class="border-t border-gray-800 w-56 mx-auto pt-1 font-bold italic text-[11.5px]">${p["NOME GESTOR(A)"]}</div>
+      <div class="italic text-[10.5px]">Gestor(a) Escolar</div>
+      ${p["NUMERO DE PORTARIA"] ? `<div class="italic text-[10.5px]">Portaria nº ${p["NUMERO DE PORTARIA"]}</div>` : ''}
+    </div>
+  `;
+}
+
+// ==========================================
+// PROGRESSO + EVENTOS
 // ==========================================
 function updateProgress() {
   const missing = [];
@@ -879,52 +1192,44 @@ function updateProgress() {
     helper.innerHTML = `<span class="text-[var(--consumo)] font-bold">✅ Tudo pronto! Pode baixar o memorando.</span>`;
     $("generateWordBtn").disabled = false;
   }
+  renderPreview();
 }
 
 function bindEvents() {
   $("managerInput").addEventListener("input", e => { state.manager = e.target.value; saveSchoolData(); updateProgress(); });
-  $("portariaInput").addEventListener("input", e => { state.portaria = e.target.value; saveSchoolData(); });
-  $("memoNumberInput").addEventListener("input", e => {
-    state.memoNumber = e.target.value;
+  $("portariaInput").addEventListener("input", e => { state.portaria = e.target.value; saveSchoolData(); renderPreview(); });
+
+  const syncMemo = (val) => {
+    state.memoNumber = val;
+    $("memoNumberInput").value = val;
+    $("memoNumberCompact").value = val;
     $("memoAutoHint").classList.add("hidden");
     updateProgress();
-  });
+  };
+  $("memoNumberInput").addEventListener("input", e => syncMemo(e.target.value));
+  $("memoNumberCompact").addEventListener("input", e => syncMemo(e.target.value));
+
   $("marketSearch").addEventListener("input", e => renderMarketGrid(e.target.value));
   $("addCustomItemBtn").addEventListener("click", onAddCustomItem);
   $("clearFormBtn").addEventListener("click", () => {
+    if (state.items.length === 0) return;
     if (confirm("Limpar os itens escolhidos?")) {
       state.items = [];
       renderItemsTable();
       if (state.category === 'servico' || state.category === 'ti') renderQuickServices();
       else if (state.category) renderMarketGrid($("marketSearch").value);
       updateProgress();
+      showToast("Itens limpos.", "info");
     }
   });
   $("generateWordBtn").addEventListener("click", processWord);
 }
 
 // ==========================================
-// GERAÇÃO DO WORD COM EXTENSO MINÚSCULO
+// DOWNLOAD WORD
 // ==========================================
-function formatPlural(u, q) {
-  if (q <= 1) return u.toUpperCase();
-  let str = u.toUpperCase();
-  if (str === 'GARRAFÃO') return 'GARRAFÕES';
-  if (str === 'BOTIJÃO' || str === 'GALÃO') return str.replace('ÃO', 'ÕES');
-  if (str === 'RESMA') return 'RESMAS';
-  if (str === 'REFIL') return 'REFIS';
-  if (str === 'SERVIÇO') return 'SERVIÇOS';
-  if (!str.endsWith('S')) return str + 'S';
-  return str;
-}
-
 async function processWord() {
-  const isTI = state.category === 'ti';
-  const isSrv = state.category === 'servico';
-  let fileName = isTI ? 'MODELO_MEMORANDO_TI.docx'
-               : isSrv ? 'MODELO_MEMORANDO_SERVICOS.docx'
-               : (state.items.length <= 7 ? 'MODELO_MEMORANDO_PRODUTOS_CURTO.docx' : 'MODELO_MEMORANDO_PRODUTOS_GRANDE.docx');
-
+  const { fileName, payload } = buildDocData();
   try {
     const response = await fetch('./' + fileName, { cache: 'no-store' });
     if (!response.ok) throw new Error("Arquivo não encontrado.");
@@ -932,142 +1237,33 @@ async function processWord() {
 
     const zip = new PizZip(arrayBuffer);
     const doc = new window.docxtemplater(zip, { paragraphLoop: true, linebreaks: true });
-
-    const h = new Date();
-    const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-
-    let limpo = state.school.replace(/E\.M\.E\.B\.\s*/gi, '').replace(/EMEB\s*/gi, '').replace(/I\.E\.I\s*/gi, '').replace(/Prof\.\s*/gi, '').replace(/Cônego\s*/gi, '').replace(/Dom\s*/gi, '').replace(/Professora\s*/gi, '');
-    let sigla = "";
-    limpo.split(/[\s\(\)]+/).forEach(p => {
-      if (!['de', 'da', 'do', 'das', 'dos', 'e', '-'].includes(p.toLowerCase()) && p.length > 0) sigla += p[0].toUpperCase();
-    });
-
-    let assuntoTxt = "";
-    if (isSrv || isTI) {
-      assuntoTxt = state.items[0].name.toUpperCase();
-    } else {
-      const mapAssunto = {
-        limpeza: 'MATERIAIS DE LIMPEZA', expediente: 'MATERIAIS DE EXPEDIENTE',
-        permanente: 'MATERIAIS PERMANENTES', cozinha: 'UTENSÍLIOS DE COZINHA',
-        agua: 'FORNECIMENTO DE ÁGUA', gas: 'FORNECIMENTO DE GÁS'
-      };
-      assuntoTxt = mapAssunto[state.category] || 'MATERIAIS';
-    }
-
-    const itensWord = state.items.map((it, idx) => {
-      const numStr = String(idx + 1).padStart(2, '0');
-      const prodStr = (it.name || '').toUpperCase();
-      const q = parseInt(it.qty, 10) || 1;
-      const u = it.unit || (isSrv || isTI ? 'SERVIÇO' : 'UNIDADE');
-      const qtdStr = formatQtdExtenso(q, u);
-      return { NUM: numStr, PRODUTO: prodStr, PRODUTOS: prodStr, APARELHO: prodStr, QTD: qtdStr, QUANTIDADE: qtdStr };
-    });
-
-    // PREENCHIMENTO DOS SERVIÇOS PREDIAL ({SOLICITAÇÃO DESEJADA} e {DETALHE PARA SOLICITAÇÃO})
-    let srvSolicitacao = "MANUTENÇÃO";
-    let srvDetalhe = "";
-
-    if (isSrv && state.items.length > 0) {
-      const partesDetalhe = state.items.map(it => {
-        const q = parseInt(it.qty, 10) || 1;
-        const numPad = String(q).padStart(2, '0');
-        const low = it.name.toLowerCase();
-
-        if (low.includes("ar condicionado") || low.includes("ar-condicionado")) {
-          return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "ARES-CONDICIONADOS" : "AR-CONDICIONADO"}`;
-        } else if (low.includes("ventilador")) {
-          return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "VENTILADORES" : "VENTILADOR"}`;
-        } else if (low.includes("geladeira")) {
-          return `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "GELADEIRAS" : "GELADEIRA"}`;
-        } else {
-          const u = it.unit || "SERVIÇO";
-          return state.items.length === 1
-            ? `${numPad} (${numeroPorExtenso(q, isUnidadeFeminina(u))}) ${formatPlural(u, q)}`
-            : `${numPad} (${numeroPorExtenso(q, isUnidadeFeminina(u))}) ${formatPlural(u, q)} DE ${it.name.toUpperCase()}`;
-        }
-      });
-
-      if (state.items.length === 1) {
-        const low0 = state.items[0].name.toLowerCase();
-        if (low0.includes("ar condicionado") || low0.includes("ar-condicionado") || low0.includes("ventilador") || low0.includes("geladeira")) {
-          srvSolicitacao = "MANUTENÇÃO";
-        } else {
-          srvSolicitacao = state.items[0].name.toUpperCase();
-        }
-      } else {
-        srvSolicitacao = "MANUTENÇÃO";
-      }
-
-      srvDetalhe = partesDetalhe.join(", ");
-    }
-
-    // PREENCHIMENTO DE T.I. ({SERVICO}, {DA(O)}, {APARELHO})
-    let tiServico = "MANUTENÇÃO", tiDao = "DE", tiAparelho = "EQUIPAMENTOS DE T.I.";
-    if (isTI && state.items.length > 0) {
-      const firstIt = state.items[0];
-      const q = parseInt(firstIt.qty, 10) || 1;
-      const numPad = String(q).padStart(2, '0');
-      const first = firstIt.name.toLowerCase();
-      const modelMatch = firstIt.name.match(/\(([^)]+)\)/);
-      const modelSuffix = modelMatch ? ` (${modelMatch[1].toUpperCase()})` : "";
-
-      if (first.includes("cpu")) {
-        tiServico = "MANUTENÇÃO"; tiDao = "DE";
-        tiAparelho = `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "CPUS" : "CPU"}`;
-      } else if (first.includes("impressora")) {
-        tiServico = "MANUTENÇÃO"; tiDao = "DE";
-        tiAparelho = `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "IMPRESSORAS" : "IMPRESSORA"}${modelSuffix}`;
-      } else if (first.includes("scanner")) {
-        tiServico = "MANUTENÇÃO"; tiDao = "DE";
-        tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "SCANNERS" : "SCANNER"}${modelSuffix}`;
-      } else if (first.includes("toner")) {
-        tiServico = "TROCA"; tiDao = "DE";
-        tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "TONERS" : "TONER"}${modelSuffix}`;
-      } else if (first.includes("tinta") || first.includes("refil")) {
-        tiServico = "REABASTECIMENTO"; tiDao = "DE";
-        tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "REFIS DE TINTA" : "REFIL DE TINTA"}${modelSuffix}`;
-      } else {
-        tiServico = "REALIZAÇÃO"; tiDao = "DE";
-        tiAparelho = `${numPad} (${numeroPorExtenso(q, false)}) ${firstIt.name.toUpperCase()}`;
-      }
-    }
-
-    const espacosExtras = state.items.length <= 7 ? "\n".repeat(7 - state.items.length) : "";
-    const formatMemo = state.memoNumber.trim().replace(/^\d+/, m => m.padStart(2, '0'));
-
-    doc.render({
-      "NÚMERO MEMORANDO": formatMemo,
-      "SIGLA ESCOLA": sigla,
-      "DIA": h.getDate().toString().padStart(2, '0'),
-      "MÊS": meses[h.getMonth()],
-      "NOME DA ESCOLA": state.school,
-      "NOME GESTOR(A)": state.manager.toUpperCase(),
-      "NUMERO DE PORTARIA": state.portaria,
-      "SOLICITAÇÃO": assuntoTxt,
-      "SOLICITAÇÃO DESEJADA": srvSolicitacao,
-      "DETALHE PARA SOLICITAÇÃO": srvDetalhe,
-      "ESPACO_EXTRA": espacosExtras,
-      "SERVICO": tiServico,
-      "DA(O)": tiDao,
-      "APARELHO": tiAparelho,
-      "itens": itensWord
-    });
+    doc.render(payload);
 
     const out = doc.getZip().generate({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-    let nomeArquivo = `MEMO ${formatMemo} - SOLICITAÇÃO DE ${assuntoTxt} - ${sigla}.docx`.replace(/[\\/:*?"<>|]/g, '-');
+    const nomeArquivo = `MEMO ${payload["NÚMERO MEMORANDO"]} - SOLICITAÇÃO DE ${payload["SOLICITAÇÃO"]} - ${payload["SIGLA ESCOLA"]}.docx`.replace(/[\\/:*?"<>|]/g, '-');
     saveAs(out, nomeArquivo);
 
-    localStorage.setItem("semed_last_memo", formatMemo);
-    const nextNum = parseInt(formatMemo.replace(/\D/g, ""), 10);
+    showToast(`✅ Memorando ${payload["NÚMERO MEMORANDO"]} baixado com sucesso!`, "success");
+
+    saveToHistory({
+      memo: payload["NÚMERO MEMORANDO"],
+      assunto: `SOLICITAÇÃO DE ${payload["SOLICITAÇÃO"]}`,
+      school: payload["NOME DA ESCOLA"],
+      date: `${payload["DIA"]}/${String(new Date().getMonth() + 1).padStart(2, '0')}`
+    });
+
+    localStorage.setItem("semed_last_memo", payload["NÚMERO MEMORANDO"]);
+    const nextNum = parseInt(payload["NÚMERO MEMORANDO"].replace(/\D/g, ""), 10);
     if (!isNaN(nextNum)) {
       const nextStr = String(nextNum + 1).padStart(3, "0");
-      $("memoNumberInput").value = nextStr;
       state.memoNumber = nextStr;
+      $("memoNumberInput").value = nextStr;
+      $("memoNumberCompact").value = nextStr;
       $("memoAutoHint").classList.remove("hidden");
+      renderPreview();
     }
-
   } catch (error) {
-    alert("ERRO: O arquivo " + fileName + " não foi encontrado no GitHub.");
+    showToast(`❌ Erro: arquivo ${fileName} não encontrado no GitHub.`, "error");
     console.error(error);
   }
 }
