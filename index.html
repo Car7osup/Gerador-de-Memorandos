@@ -91,13 +91,29 @@
   table.items-table tbody tr:nth-child(even){background:var(--row-even);}
   table.items-table td, table.items-table th{padding:9px 10px; font-size:13px;}
 
-  /* Prévia Folha A4 (Sempre branca como papel real) */
+  /* Prévia Folha A4 — Travada em branco nos dois modos */
   .a4-paper{
-    background:#ffffff; color:#111827; border:1px solid #d6d3c9; border-radius:8px;
-    box-shadow:0 10px 25px -5px rgba(0,0,0,0.12); padding:28px 26px;
-    font-family:'Times New Roman', Georgia, serif; font-size:12.5px; line-height:1.45;
+    color-scheme: light !important;
+    forced-color-adjust: none !important;
+    background-color:#ffffff !important;
+    background:#ffffff !important;
+    color:#111827 !important;
+    border:1px solid #d6d3c9 !important;
+    border-radius:8px;
+    box-shadow:0 10px 25px -5px rgba(0,0,0,0.22);
+    padding:28px 26px;
+    font-family:'Times New Roman', Georgia, serif;
+    font-size:12.5px;
+    line-height:1.45;
   }
-  .a4-paper *{font-family:'Times New Roman', Georgia, serif;}
+  .a4-paper *{
+    font-family:'Times New Roman', Georgia, serif;
+    color:#111827 !important;
+  }
+  .a4-paper .a4-muted{ color:#6b7280 !important; }
+  .a4-paper .a4-thead{ background-color:#f3f4f6 !important; }
+  .a4-paper .a4-border{ border-color:#9ca3af !important; }
+  .a4-paper .a4-sign-line{ border-color:#1f2937 !important; }
 
   /* Toast */
   #toastContainer{position:fixed; top:18px; right:18px; z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none;}
@@ -1019,7 +1035,7 @@ function renderItemsTable() {
 }
 
 // ==========================================
-// MONTAGEM DE DADOS DO DOCUMENTO (COMPARTILHADA ENTRE PRÉVIA E WORD)
+// MONTAGEM DE DADOS DO DOCUMENTO
 // ==========================================
 function buildDocData() {
   const isTI = state.category === 'ti';
@@ -1129,25 +1145,25 @@ function renderPreview() {
 
   let corpoHtml = "";
   if (state.items.length === 0) {
-    corpoHtml = `<p class="text-gray-400 italic my-6 text-center">Os itens ou serviços escolhidos aparecerão aqui em tempo real...</p>`;
+    corpoHtml = `<p class="a4-muted italic my-6 text-center">Os itens ou serviços escolhidos aparecerão aqui em tempo real...</p>`;
   } else if (isTI) {
     corpoHtml = `<p class="indent-6 text-justify my-4">Venho através deste solicitar de Vossa Senhoria, que seja realizada a <strong>${p["SERVICO"]} ${p["DA(O)"]} ${p["APARELHO"]}</strong> pertencente a ${p["NOME DA ESCOLA"]}. Encaminho para a SECRETARIA MUNICIPAL DE EDUCAÇÃO para as devidas providências.</p>`;
   } else if (isSrv) {
     corpoHtml = `<p class="indent-6 text-justify my-4">Venho solicitar a Vossa Senhoria que seja realizada a <strong>${p["SOLICITAÇÃO DESEJADA"]}</strong> para <strong>${p["DETALHE PARA SOLICITAÇÃO"]}</strong>, pertencentes a ${p["NOME DA ESCOLA"]}, para atender às necessidades da mesma. Encaminho para a SECRETARIA MUNICIPAL DE EDUCAÇÃO para as devidas providências.</p>`;
   } else {
-    const rows = p.itens.map(i => `<tr><td class="border border-gray-400 px-1.5 py-0.5 text-center">${i.NUM}</td><td class="border border-gray-400 px-1.5 py-0.5">${i.PRODUTO}</td><td class="border border-gray-400 px-1.5 py-0.5">${i.QTD}</td></tr>`).join("");
+    const rows = p.itens.map(i => `<tr><td class="border a4-border px-1.5 py-0.5 text-center">${i.NUM}</td><td class="border a4-border px-1.5 py-0.5">${i.PRODUTO}</td><td class="border a4-border px-1.5 py-0.5">${i.QTD}</td></tr>`).join("");
     corpoHtml = `
       <p class="indent-6 text-justify my-3">Venho por meio deste solicitar de Vossa Senhoria os seguintes itens para atender às necessidades desta unidade escolar:</p>
       <table class="w-full border-collapse text-[11px] my-3">
-        <thead><tr class="bg-gray-100"><th class="border border-gray-400 px-1.5 py-1 w-8">Nº</th><th class="border border-gray-400 px-1.5 py-1 text-left">ITEM</th><th class="border border-gray-400 px-1.5 py-1 text-left">QUANTIDADE</th></tr></thead>
+        <thead><tr class="a4-thead"><th class="border a4-border px-1.5 py-1 w-8">Nº</th><th class="border a4-border px-1.5 py-1 text-left">ITEM</th><th class="border a4-border px-1.5 py-1 text-left">QUANTIDADE</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
   }
 
   $("a4Preview").innerHTML = `
-    <div class="text-center border-b border-blue-900/40 pb-2 mb-3">
-      <div class="font-bold text-[11px] text-gray-600">ESTADO DO MARANHÃO · PREFEITURA DE BOM JARDIM</div>
-      <div class="font-bold text-[11px] text-gray-500">SECRETARIA MUNICIPAL DE EDUCAÇÃO</div>
+    <div class="text-center border-b a4-border pb-2 mb-3">
+      <div class="font-bold text-[11px] a4-muted">ESTADO DO MARANHÃO · PREFEITURA DE BOM JARDIM</div>
+      <div class="font-bold text-[11px] a4-muted">SECRETARIA MUNICIPAL DE EDUCAÇÃO</div>
     </div>
     <div class="flex justify-between text-[11.5px] mb-3">
       <div>MEMORANDO Nº <strong>${p["NÚMERO MEMORANDO"]}/${ano}</strong> – ${p["SIGLA ESCOLA"]}/BJ/MA</div>
@@ -1162,7 +1178,7 @@ function renderPreview() {
     ${corpoHtml}
     <div class="mt-4 mb-8">Atenciosamente,</div>
     <div class="text-center pt-4">
-      <div class="border-t border-gray-800 w-56 mx-auto pt-1 font-bold italic text-[11.5px]">${p["NOME GESTOR(A)"]}</div>
+      <div class="border-t a4-sign-line w-56 mx-auto pt-1 font-bold italic text-[11.5px]">${p["NOME GESTOR(A)"]}</div>
       <div class="italic text-[10.5px]">Gestor(a) Escolar</div>
       ${p["NUMERO DE PORTARIA"] ? `<div class="italic text-[10.5px]">Portaria nº ${p["NUMERO DE PORTARIA"]}</div>` : ''}
     </div>
