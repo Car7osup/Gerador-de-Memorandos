@@ -417,19 +417,19 @@ const CATALOG = [
 
 const QUICK_SERVICES = {
   servico: [
-    { icon: "❄️", title: "Manutenção de Ar-Condicionado", name: "MANUTENÇÃO DE AR CONDICIONADO", unit: "Unidade", fem: false },
-    { icon: "🌀", title: "Manutenção de Ventilador",      name: "MANUTENÇÃO DE VENTILADOR",      unit: "Unidade", fem: false },
-    { icon: "🧊", title: "Manutenção de Geladeira",       name: "MANUTENÇÃO DE GELADEIRA",       unit: "Unidade", fem: true },
-    { icon: "⚡", title: "Manutenção na Rede Elétrica",   name: "MANUTENÇÃO NA REDE ELÉTRICA",   unit: "Serviço", fem: false },
-    { icon: "💧", title: "Manutenção Hidráulica",         name: "MANUTENÇÃO HIDRÁULICA",         unit: "Serviço", fem: false },
-    { icon: "🌿", title: "Roço e Limpeza Externa",        name: "SERVIÇO DE ROÇO E LIMPEZA",     unit: "Serviço", fem: false }
+    { icon: "❄️", title: "Manutenção de Ar-Condicionado", name: "MANUTENÇÃO DE AR CONDICIONADO", unit: "Unidade" },
+    { icon: "🌀", title: "Manutenção de Ventilador",      name: "MANUTENÇÃO DE VENTILADOR",      unit: "Unidade" },
+    { icon: "🧊", title: "Manutenção de Geladeira",       name: "MANUTENÇÃO DE GELADEIRA",       unit: "Unidade" },
+    { icon: "⚡", title: "Manutenção na Rede Elétrica",   name: "MANUTENÇÃO NA REDE ELÉTRICA",   unit: "Serviço" },
+    { icon: "💧", title: "Manutenção Hidráulica",         name: "MANUTENÇÃO HIDRÁULICA",         unit: "Serviço" },
+    { icon: "🌿", title: "Roço e Limpeza Externa",        name: "SERVIÇO DE ROÇO E LIMPEZA",     unit: "Serviço" }
   ],
   ti: [
-    { icon: "💻", title: "Manutenção de CPU",         name: "MANUTENÇÃO DE CPU",        unit: "Unidade", needsModel: false, fem: true },
-    { icon: "🖨️", title: "Manutenção de Impressora",  name: "MANUTENÇÃO DE IMPRESSORA", unit: "Unidade", needsModel: true,  fem: true },
-    { icon: "📄", title: "Manutenção de Scanner",     name: "MANUTENÇÃO DE SCANNER",    unit: "Unidade", needsModel: true,  fem: false },
-    { icon: "🖤", title: "Troca de Toner",            name: "TROCA DE TONER",           unit: "Toner",   needsModel: true,  fem: false },
-    { icon: "🎨", title: "Reabastecimento de Tinta",  name: "REABASTECIMENTO DE TINTA", unit: "Refil",   needsModel: true,  fem: false }
+    { icon: "💻", title: "Manutenção de CPU",         name: "MANUTENÇÃO DE CPU",        unit: "Unidade", needsModel: false },
+    { icon: "🖨️", title: "Manutenção de Impressora",  name: "MANUTENÇÃO DE IMPRESSORA", unit: "Unidade", needsModel: true },
+    { icon: "📄", title: "Manutenção de Scanner",     name: "MANUTENÇÃO DE SCANNER",    unit: "Unidade", needsModel: true },
+    { icon: "🖤", title: "Troca de Toner",            name: "TROCA DE TONER",           unit: "Toner",   needsModel: true },
+    { icon: "🎨", title: "Reabastecimento de Tinta",  name: "REABASTECIMENTO DE TINTA", unit: "Refil",   needsModel: true }
   ]
 };
 
@@ -963,6 +963,45 @@ async function processWord() {
       return { NUM: numStr, PRODUTO: prodStr, PRODUTOS: prodStr, APARELHO: prodStr, QTD: qtdStr, QUANTIDADE: qtdStr };
     });
 
+    // PREENCHIMENTO DOS SERVIÇOS PREDIAL ({SOLICITAÇÃO DESEJADA} e {DETALHE PARA SOLICITAÇÃO})
+    let srvSolicitacao = "MANUTENÇÃO";
+    let srvDetalhe = "";
+
+    if (isSrv && state.items.length > 0) {
+      const partesDetalhe = state.items.map(it => {
+        const q = parseInt(it.qty, 10) || 1;
+        const numPad = String(q).padStart(2, '0');
+        const low = it.name.toLowerCase();
+
+        if (low.includes("ar condicionado") || low.includes("ar-condicionado")) {
+          return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "ARES-CONDICIONADOS" : "AR-CONDICIONADO"}`;
+        } else if (low.includes("ventilador")) {
+          return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "VENTILADORES" : "VENTILADOR"}`;
+        } else if (low.includes("geladeira")) {
+          return `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "GELADEIRAS" : "GELADEIRA"}`;
+        } else {
+          const u = it.unit || "SERVIÇO";
+          return state.items.length === 1
+            ? `${numPad} (${numeroPorExtenso(q, isUnidadeFeminina(u))}) ${formatPlural(u, q)}`
+            : `${numPad} (${numeroPorExtenso(q, isUnidadeFeminina(u))}) ${formatPlural(u, q)} DE ${it.name.toUpperCase()}`;
+        }
+      });
+
+      if (state.items.length === 1) {
+        const low0 = state.items[0].name.toLowerCase();
+        if (low0.includes("ar condicionado") || low0.includes("ar-condicionado") || low0.includes("ventilador") || low0.includes("geladeira")) {
+          srvSolicitacao = "MANUTENÇÃO";
+        } else {
+          srvSolicitacao = state.items[0].name.toUpperCase();
+        }
+      } else {
+        srvSolicitacao = "MANUTENÇÃO";
+      }
+
+      srvDetalhe = partesDetalhe.join(", ");
+    }
+
+    // PREENCHIMENTO DE T.I. ({SERVICO}, {DA(O)}, {APARELHO})
     let tiServico = "MANUTENÇÃO", tiDao = "DE", tiAparelho = "EQUIPAMENTOS DE T.I.";
     if (isTI && state.items.length > 0) {
       const firstIt = state.items[0];
@@ -1005,6 +1044,8 @@ async function processWord() {
       "NOME GESTOR(A)": state.manager.toUpperCase(),
       "NUMERO DE PORTARIA": state.portaria,
       "SOLICITAÇÃO": assuntoTxt,
+      "SOLICITAÇÃO DESEJADA": srvSolicitacao,
+      "DETALHE PARA SOLICITAÇÃO": srvDetalhe,
       "ESPACO_EXTRA": espacosExtras,
       "SERVICO": tiServico,
       "DA(O)": tiDao,
