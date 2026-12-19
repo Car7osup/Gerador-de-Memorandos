@@ -4,12 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ========================================== -->
 <!-- SISTEMA ANTI-CACHE -->
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- ========================================== -->
 
 <title>SEMED · Gerador de Memorando</title>
 <script src="https://cdn.tailwindcss.com"></script>
@@ -24,9 +22,8 @@
   :root{
     --navy:#1a3a5c; --navy-dark:#0e2338; --paper:#faf7f0; --ink:#1f2937;
     --ink-soft:#4b5566; --gold:#a9791f; --gold-soft:#e8d8ae; --consumo:#2f6f4f;
-    --consumo-bg:#e7f2ec; --permanente:#6b4ba0; --permanente-bg:#efe9f7;
-    --danger:#b91c1c; --danger-bg:#fdecec; --surface:#ffffff; --surface-muted:#f3f1ec;
-    --line:#e2ddd0;
+    --consumo-bg:#e7f2ec; --danger:#b91c1c; --danger-bg:#fdecec;
+    --surface:#ffffff; --surface-muted:#f3f1ec; --line:#e2ddd0;
   }
   *{font-family:'Inter',system-ui,sans-serif;}
   .font-mono-num{font-family:'IBM Plex Mono', monospace;}
@@ -37,43 +34,67 @@
     font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:13px; background:var(--navy); color:#fff; flex-shrink:0;
   }
   .step-badge.done{background:var(--consumo);}
-  .step-badge.locked{background:#c9c4b6; color:#6b6555;}
   .field-label{font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft);}
 
   input[type=text], input[type=number], select{
     background:#fff; border:1px solid var(--line); border-radius:8px; padding:9px 12px; font-size:14px; color:var(--ink); width:100%; transition:border-color .15s, box-shadow .15s;
   }
   input:focus, select:focus{ outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(26,58,92,0.12); }
-  input:disabled, select:disabled{background:#f4f3ee; color:#9a9584; cursor:not-allowed;}
 
   .btn{ display:inline-flex; align-items:center; gap:8px; justify-content:center; padding:10px 18px; border-radius:8px; font-weight:600; font-size:14px; cursor:pointer; transition: transform .08s, box-shadow .15s, background .15s; border:1px solid transparent; }
-  .btn:active{transform:scale(0.98);}
+  .btn:active{transform:scale(0.97);}
   .btn-primary{background:var(--navy); color:#fff;} .btn-primary:hover{background:var(--navy-dark);} .btn-primary:disabled{background:#c9c4b6; cursor:not-allowed;}
   .btn-gold{background:var(--gold); color:#fff;} .btn-gold:hover{background:#8f6519;} .btn-gold:disabled{background:#c9c4b6; cursor:not-allowed;}
   .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink-soft);} .btn-ghost:hover{background:var(--surface-muted); color:var(--ink);}
   .btn-danger-ghost{background:transparent; color:var(--danger); border-color:#f3b7b7;} .btn-danger-ghost:hover{background:var(--danger-bg);}
   .card{background:var(--surface); border:1px solid var(--line); border-radius:14px;}
+
+  .cat-btn{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    padding:14px 10px; border-radius:12px; border:2px solid var(--line); background:#fff;
+    cursor:pointer; transition:all .15s; text-align:center;
+  }
+  .cat-btn:hover{border-color:var(--navy); background:#f8fafc; transform:translateY(-1px);}
+  .cat-btn.active{border-color:var(--navy); background:#eef4fa; box-shadow:0 0 0 3px rgba(26,58,92,0.12);}
+
+  .market-item{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#fff;
+    transition:border-color .15s, background .15s;
+  }
+  .market-item.has-qty{border-color:var(--consumo); background:var(--consumo-bg);}
+
+  .qty-btn{
+    width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:16px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--navy);
+    transition:all .1s; user-select:none;
+  }
+  .qty-btn:hover{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .qty-btn:active{transform:scale(0.92);}
+
   table.items-table tbody tr:nth-child(even){background:#faf9f6;}
   table.items-table td, table.items-table th{padding:10px 12px; font-size:13.5px;}
-  
+
   .custom-scrollbar::-webkit-scrollbar { width: 6px; }
   .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 8px; }
   .custom-scrollbar::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 8px; }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
 </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen pb-12">
 
-  <div class="max-w-5xl mx-auto px-6 pt-8">
-    <header class="bg-[var(--navy)] text-white p-6 rounded-xl shadow-sm">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+    <header class="bg-[var(--navy)] text-white p-5 sm:p-6 rounded-xl shadow-sm flex flex-wrap justify-between items-center gap-3">
       <div>
         <p class="text-[11px] text-[var(--gold-soft)] font-bold uppercase tracking-widest mb-1">Prefeitura Municipal</p>
-        <h1 class="text-xl font-bold">SEMED - Gerador de Memorandos Word</h1>
+        <h1 class="text-xl font-bold">SEMED · Gerador de Memorandos</h1>
+      </div>
+      <div id="savedBadge" class="hidden text-xs bg-white/15 px-3 py-1.5 rounded-full text-[var(--gold-soft)] font-medium">
+        💾 Dados da escola salvos automaticamente
       </div>
     </header>
   </div>
 
-  <main class="max-w-5xl mx-auto px-6 py-6 space-y-6">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
     <div class="flex items-center gap-2 text-sm text-[var(--ink-soft)] flex-wrap px-2">
       <span id="stepBadge1" class="step-badge">1</span> Identificação <span class="mx-1 text-[var(--line)]">—</span>
       <span id="stepBadge2" class="step-badge">2</span> Categoria <span class="mx-1 text-[var(--line)]">—</span>
@@ -81,15 +102,20 @@
     </div>
 
     <!-- STEP 1: Identificação -->
-    <section class="card p-6 space-y-5">
-      <div class="flex items-center gap-2">
-        <span class="step-badge">1</span>
-        <h2 class="font-bold text-[var(--navy)]">Identificação da Unidade Escolar</h2>
+    <section class="card p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-2">
+          <span class="step-badge">1</span>
+          <h2 class="font-bold text-[var(--navy)]">Identificação da Unidade Escolar</h2>
+        </div>
+        <button type="button" onclick="clearSavedSchool()" class="text-xs text-[var(--ink-soft)] hover:text-[var(--danger)] underline">
+          Trocar escola / Limpar memória
+        </button>
       </div>
+
       <div class="grid sm:grid-cols-2 gap-4">
-        
         <div class="relative" id="schoolDropdownWrapper">
-          <label class="field-label">Escola Municipal</label>
+          <label class="field-label">Escola Municipal <span class="text-[var(--danger)]">*</span></label>
           <div class="relative mt-1">
             <input type="text" id="schoolSearchInput" class="w-full pr-8 cursor-text" placeholder="Pesquise ou selecione a escola..." autocomplete="off">
             <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
@@ -101,186 +127,147 @@
         </div>
 
         <div>
-          <label class="field-label">Nome do(a) Gestor(a)</label>
-          <input id="managerInput" type="text" class="mt-1" placeholder="Nome completo (Pode ser editado)">
+          <label class="field-label">Nome do(a) Gestor(a) <span class="text-[var(--danger)]">*</span></label>
+          <input id="managerInput" type="text" class="mt-1" placeholder="Nome completo">
         </div>
         <div>
           <label class="field-label">Nº da Portaria do Gestor</label>
           <input id="portariaInput" type="text" class="mt-1" placeholder="Ex: 123/2026">
         </div>
         <div>
-          <label class="field-label text-[var(--navy)]">Nº do Memorando <span class="text-[var(--danger)]">*</span></label>
-          <input id="memoNumberInput" type="text" class="font-mono-num mt-1" placeholder="Ex: 001" autocomplete="off">
+          <div class="flex items-center justify-between">
+            <label class="field-label text-[var(--navy)]">Nº do Memorando <span class="text-[var(--danger)]">*</span></label>
+            <span id="memoAutoHint" class="hidden text-[11px] text-[var(--consumo)] font-semibold">Sugerido automaticamente</span>
+          </div>
+          <input id="memoNumberInput" type="text" class="font-mono-num mt-1 font-bold" placeholder="Ex: 001" autocomplete="off">
         </div>
       </div>
     </section>
 
-    <!-- STEP 2: Categoria -->
-    <section class="card p-6 space-y-4">
+    <!-- STEP 2: Categoria (Botões Grandes) -->
+    <section class="card p-5 sm:p-6 space-y-4">
       <div class="flex items-center gap-2">
         <span class="step-badge">2</span>
-        <h2 class="font-bold text-[var(--navy)]">Categoria do Memorando</h2>
+        <h2 class="font-bold text-[var(--navy)]">O que você precisa pedir? (Clique na opção)</h2>
       </div>
-      
-      <div class="relative" id="categoryWrapper">
-        <div class="relative">
-          <input type="text" id="categoryInput" class="w-full pr-8 cursor-text" placeholder="Selecione a categoria..." autocomplete="off">
-          <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </div>
-          <div id="categoryList" class="absolute z-50 w-full mt-1 bg-white border border-[var(--line)] rounded-lg shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar"></div>
-        </div>
-      </div>
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
     </section>
 
     <!-- STEP 3: Itens ou Serviços -->
-    <section class="card p-6 space-y-4">
+    <section class="card p-5 sm:p-6 space-y-5">
       <div class="flex items-center gap-2">
         <span class="step-badge">3</span>
         <h2 class="font-bold text-[var(--navy)]" id="step3Title">Itens da Solicitação</h2>
       </div>
 
-      <div id="noCategoryNote" class="text-sm rounded-lg px-4 py-3 bg-[var(--surface-muted)] text-[var(--ink-soft)]">
-        Selecione a categoria do memorando (passo 2).
+      <div id="noCategoryNote" class="text-sm rounded-lg px-4 py-4 bg-[var(--surface-muted)] text-[var(--ink-soft)] text-center font-medium">
+        👆 Clique em uma das categorias acima (Passo 2) para ver os itens.
       </div>
 
-      <div id="itemPickerBlock" class="hidden space-y-4">
-        
-        <div class="grid sm:grid-cols-[1fr_auto_auto] gap-3 items-end">
-          <div class="w-full relative" id="catalogWrapper">
-            <label class="field-label">Buscar no catálogo</label>
-            <div class="relative mt-1">
-              <input type="text" id="catalogInput" class="w-full pr-8 cursor-text" placeholder="Selecione um item..." autocomplete="off">
-              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-              </div>
-              <div id="catalogList" class="absolute z-50 w-full mt-1 bg-white border border-[var(--line)] rounded-lg shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar"></div>
-            </div>
+      <div id="itemPickerBlock" class="hidden space-y-5">
+
+        <!-- BLOCO MERCADO (Para Produtos) -->
+        <div id="marketBlock" class="hidden space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <p class="text-xs font-bold uppercase tracking-wide text-[var(--ink-soft)]">Clique no (+) para adicionar os itens:</p>
+            <input type="text" id="marketSearch" class="!w-full sm:!w-64 !py-1.5 text-sm" placeholder="🔎 Filtrar item...">
           </div>
-          
-          <div id="colorFieldBlock" class="w-32 hidden">
-            <label class="field-label">Cor</label>
-            <div class="relative mt-1" id="catalogColorWrapper">
-              <input type="text" id="catalogColorInput" class="w-full pr-8 cursor-text" placeholder="Cor..." autocomplete="off">
-              <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-              </div>
-              <div id="catalogColorList" class="absolute z-50 w-full mt-1 bg-white border border-[var(--line)] rounded-lg shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar"></div>
-            </div>
+          <div id="marketGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- BLOCO SERVIÇOS / T.I. (Botões Prontos na cara deles) -->
+        <div id="serviceBlock" class="hidden space-y-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-[var(--consumo)] mb-2">⚡ Problemas Comuns (Clique para adicionar na hora):</p>
+            <div id="quickServiceGrid" class="grid sm:grid-cols-2 gap-2.5"></div>
           </div>
-          
-          <div class="flex gap-2 flex-1 sm:w-48 w-full">
-            <div class="w-full">
-              <label class="field-label" id="catalogQtyLabel">Qtd.</label>
-              <input id="catalogQty" type="number" min="1" value="1" class="mt-1 w-full">
-            </div>
+
+          <div id="tiModelAlert" class="hidden p-3.5 rounded-lg bg-[var(--danger-bg)] border border-red-200 space-y-2">
+            <label class="field-label text-[var(--danger)] block">⚠️ Marca e Modelo do Equipamento (Impressora, Scanner, Toner ou Tinta)*</label>
+            <input type="text" id="tiModelInput" class="border-[var(--danger)]" placeholder="Ex: Epson L3250, HP LaserJet M404...">
           </div>
         </div>
 
-        <div id="tiModelBlock" class="hidden">
-          <label class="field-label text-[var(--danger)]" id="tiModelLabel">Marca e Modelo do Equipamento (Obrigatório, exceto CPU)*</label>
-          <input type="text" id="tiModelInput" class="mt-1 border-[var(--danger)] focus:border-[var(--danger)] focus:ring-[var(--danger)]" placeholder="Ex: HP LaserJet Pro M404">
-        </div>
-
-        <button id="addCatalogItemBtn" class="btn btn-primary w-full sm:w-auto">Adicionar à Tabela</button>
-
-        <details class="pt-2">
-          <summary class="text-sm font-semibold text-[var(--navy)] cursor-pointer select-none">+ Adicionar Serviço / Produto Avulso</summary>
-          
-          <div class="mt-3 p-4 bg-[#faf9f6] border border-[var(--line)] rounded-xl">
-            <!-- ASSISTENTE OFFLINE -->
-            <div id="quickTemplateBlock" class="hidden mb-4 p-3 bg-[var(--consumo-bg)] border border-[var(--consumo)] rounded-lg">
-              <label class="field-label text-[var(--consumo)] flex items-center gap-1">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                Preenchimento Automático
-              </label>
-              <select id="quickTemplateSelect" class="mt-1 w-full border-[var(--consumo)] focus:border-[var(--consumo)] focus:ring-[var(--consumo)] text-sm" onchange="applyTemplate(this.value)">
-                <option value="">-- Selecione um problema comum --</option>
-                <option value="ar">❄️ Ar Condicionado não gela / pingando</option>
-                <option value="eletrica">⚡ Tomada em curto / Lâmpada queimada / Sem energia</option>
-                <option value="hidraulica">💧 Vazamento de água / Torneira quebrada / Pia entupida</option>
-                <option value="pc">💻 Computador não liga / Lento / Sem internet</option>
-                <option value="impressora">🖨️ Impressora atolando papel / Mancha na impressão</option>
-                <option value="roco">🌿 Mato alto / Solicitação de roço</option>
-              </select>
-            </div>
-
+        <!-- ADICIONAR AVULSO -->
+        <details class="pt-1" id="customDetails">
+          <summary class="text-sm font-semibold text-[var(--navy)] cursor-pointer select-none">
+            + Não achou na lista? Adicionar item / serviço digitando
+          </summary>
+          <div class="mt-3 p-4 bg-[#faf9f6] border border-[var(--line)] rounded-xl space-y-3">
             <div class="grid sm:grid-cols-4 gap-3 items-end">
               <div class="sm:col-span-2">
                 <label class="field-label" id="customNameLabel">Nome do Produto</label>
                 <input id="customName" type="text" class="mt-1" placeholder="Ex: Conserto de tomada">
               </div>
-              
-              <div id="customColorFieldBlock" class="hidden">
+
+              <div id="customColorBlock" class="hidden">
                 <label class="field-label">Cor</label>
-                <div class="relative mt-1" id="customColorWrapper">
-                  <input type="text" id="customColorInput" class="w-full pr-8 cursor-text" placeholder="Cor..." autocomplete="off">
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                  </div>
-                  <div id="customColorList" class="absolute z-50 w-full mt-1 bg-white border border-[var(--line)] rounded-lg shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar"></div>
-                </div>
+                <select id="customColorSelect" class="mt-1">
+                  <option value="">(Nenhuma)</option>
+                  <option value="Azul">Azul</option>
+                  <option value="Preto">Preto</option>
+                  <option value="Vermelho">Vermelho</option>
+                  <option value="Verde">Verde</option>
+                  <option value="Amarelo">Amarelo</option>
+                  <option value="Branco">Branco</option>
+                </select>
               </div>
-              
+
               <div id="customUnitBlock">
                 <label class="field-label">Unidade</label>
-                <div class="relative mt-1" id="customUnitWrapper">
-                  <input type="text" id="customUnitInput" class="w-full pr-8 cursor-text" placeholder="Unidade..." value="Unidade" autocomplete="off">
-                  <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-gray-400">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                  </div>
-                  <div id="customUnitList" class="absolute z-50 w-full mt-1 bg-white border border-[var(--line)] rounded-lg shadow-xl hidden max-h-60 overflow-y-auto custom-scrollbar"></div>
-                </div>
+                <select id="customUnitSelect" class="mt-1">
+                  <option value="Unidade">Unidade</option>
+                  <option value="Caixa">Caixa</option>
+                  <option value="Fardo">Fardo</option>
+                  <option value="Litro">Litro</option>
+                  <option value="Pacote">Pacote</option>
+                  <option value="Rolo">Rolo</option>
+                  <option value="Resma">Resma</option>
+                  <option value="Garrafão">Garrafão</option>
+                  <option value="Botijão">Botijão</option>
+                  <option value="Toner">Toner</option>
+                  <option value="Refil">Refil</option>
+                </select>
               </div>
-              
-              <div class="w-full relative">
+
+              <div class="w-full">
                 <label class="field-label" id="customQtyLabel">Qtd.</label>
-                <input id="customQty" type="text" value="" class="mt-1 w-full" placeholder="Descreva aqui...">
+                <input id="customQty" type="text" value="1" class="mt-1 w-full">
               </div>
             </div>
-            <button id="addCustomItemBtn" class="btn btn-ghost mt-4 bg-white">Adicionar pedido avulso à tabela</button>
+            <button id="addCustomItemBtn" class="btn btn-primary w-full sm:w-auto">Adicionar à Tabela</button>
           </div>
         </details>
 
-        <div id="itemsTableWrap" class="hidden pt-2">
-          <table class="items-table w-full border border-[var(--line)] rounded-lg overflow-hidden">
-            <thead class="bg-[var(--surface-muted)] text-left text-[var(--ink-soft)] uppercase text-[11px] tracking-wide">
-              <tr><th>Item / Descrição</th><th>Unidade</th><th id="tableQtyHeader">Qtd.</th><th></th></tr>
-            </thead>
-            <tbody id="itemsTableBody"></tbody>
-          </table>
+        <!-- TABELA RESUMO -->
+        <div id="itemsTableWrap" class="hidden pt-2 space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wide text-[var(--navy)]">📋 Resumo do que vai sair no Memorando:</p>
+          <div class="overflow-x-auto">
+            <table class="items-table w-full border border-[var(--line)] rounded-lg overflow-hidden">
+              <thead class="bg-[var(--surface-muted)] text-left text-[var(--ink-soft)] uppercase text-[11px] tracking-wide">
+                <tr><th>Item / Descrição</th><th>Unidade</th><th id="tableQtyHeader">Qtd.</th><th></th></tr>
+              </thead>
+              <tbody id="itemsTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Actions -->
-    <div class="flex flex-wrap gap-3 justify-end pb-8">
-      <button id="clearFormBtn" class="btn btn-danger-ghost">Limpar Formulário</button>
-      <button id="generateWordBtn" class="btn btn-gold text-lg px-8 py-3" disabled>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mr-2 inline-block"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Gerar e Baixar Memorando
-      </button>
+    <!-- ACTIONS + DEDO-DURO -->
+    <div class="card p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div id="statusHelper" class="text-sm font-medium"></div>
+      <div class="flex flex-wrap gap-3 w-full sm:w-auto justify-end">
+        <button id="clearFormBtn" class="btn btn-danger-ghost">Limpar Itens</button>
+        <button id="generateWordBtn" class="btn btn-gold text-base px-7 py-3 w-full sm:w-auto" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Gerar e Baixar Memorando
+        </button>
+      </div>
     </div>
   </main>
 
 <script>
-// TEXTOS PRONTOS PARA O ASSISTENTE OFFLINE
-const TEMPLATES_OFFLINE = {
-  ar: { nome: "MANUTENÇÃO DE AR-CONDICIONADO", desc: "Solicito visita técnica para manutenção corretiva do ar-condicionado, que apresenta ausência de refrigeração e/ou vazamento de água." },
-  eletrica: { nome: "MANUTENÇÃO ELÉTRICA", desc: "Solicito reparo na rede elétrica (tomada/interruptor/lâmpada) que apresenta defeito, com risco de curto-circuito e impossibilitando o uso seguro do ambiente." },
-  hidraulica: { nome: "MANUTENÇÃO HIDRÁULICA", desc: "Solicito manutenção hidráulica corretiva para verificação e reparo de vazamento de água/infiltração nas instalações do prédio." },
-  pc: { nome: "SUPORTE TÉCNICO - COMPUTADOR", desc: "Solicito suporte técnico de T.I. para verificação de computador que não inicializa, apresenta lentidão extrema ou ausência de conexão com a rede." },
-  impressora: { nome: "MANUTENÇÃO DE IMPRESSORA", desc: "Solicito suporte técnico para manutenção de impressora que está apresentando atolamento de papel constante e/ou falhas na qualidade da impressão." },
-  roco: { nome: "SERVIÇO DE ROÇO E LIMPEZA", desc: "Solicito o serviço de roço e limpeza da área externa da escola devido ao excesso de mato alto, visando garantir a segurança dos alunos e evitar a proliferação de insetos." }
-};
-
-function applyTemplate(val) {
-  if(!val) return;
-  $("customName").value = TEMPLATES_OFFLINE[val].nome;
-  $("customQty").value = TEMPLATES_OFFLINE[val].desc;
-  $("quickTemplateSelect").value = "";
-}
-
 const SCHOOLS = [
   { name: "EMEB ADROALDO ALVES MATOS", variants: [{ label: "Regular", suffix: "", director: "ANTONIO ALMEIDA BEZERRA" }, { label: "EJA", suffix: " - EJA", director: "GRACILEIA SOUSA DOS ANJOS" }] },
   { name: "EMEB DR ANTONIO MUNIZ ALVES", director: "ELISÂNGELA LIMA RODRIGUES" },
@@ -297,7 +284,7 @@ const SCHOOLS = [
   { name: "PROJETO BOM SAMARITANO", director: "MÁRCIO RODRIGUES" },
   { name: "PROJETO VIDA", director: "CÉLIA REGINA" },
   { name: "SEMED", director: "" },
-  
+
   { name: "E.M.E.B. ADELAIDE MATOS", director: "ROSINALVA DA CONCEIÇÃO R. SANTOS" },
   { name: "E.M.E.B. ALEXANDRE COSTA", director: "LAURA ALVES CARVALHO" },
   { name: "E.M.E.B. ALMIRANTE BARROSO", director: "MARIA DA CONCEIÇÃO SOUZA DOS SANTOS" },
@@ -345,7 +332,7 @@ const SCHOOLS = [
   { name: "E.M.E.B. SERAFIN VIEIRA DO VALE", director: "ILDEILDE DE SOUSA COSTA" },
   { name: "E.M.E.B. VEREADORA FRANCISCA GERMANO DE B. NEVES", director: "LUIZ CARLOS ALMEIRA SOARES" },
   { name: "E.M.E.B. ZEFERINO GOMES PEREIRA", director: "ANTONIO NILSON PEREIRA GARROS" },
-  
+
   { name: "E.M.E.B. 03 DE SETEMBRO", director: "MARIANA DE ABREU REGO" },
   { name: "E.M.E.B. BOM JESUS", director: "GILDETE FERREIRA DO NASCIMENTO" },
   { name: "E.M.E.B. CASTELO BRANCO", director: "PAULO DO NASCIMENTODE ARAÚJO" },
@@ -376,7 +363,7 @@ const SCHOOLS = [
   { name: "E.M.E.B. TERRA LIVRE", director: "LAIRES PRISCILA DA SILVA MOURA" },
   { name: "E.M.E.B. VILA NOVA", director: "MARIANA DE ABREU REGO" },
   { name: "E.M.E.B. CASA FAMILIAR RURAL- PADRE JOSINO TAVARES", director: "MARIA DA LUZ SOUSA ESTÁCIO" },
-  
+
   { name: "E.M.E.B. BILINGUE GUAJAJARA", director: "CILENE GUAJAJARA DE SOUSA" },
   { name: "E.M.E.B. TENTEHAR", director: "MARILENE VIANA GUAJAJARA" },
   { name: "E.M.E.B. ZEMU E HAW TAKWAR TYW", director: "MARIA JOSÉ GUAJAJARA OLIVEIRA" },
@@ -386,38 +373,14 @@ const SCHOOLS = [
 ];
 
 const CAT_OPTS = [
-  { value: "limpeza", label: "Material de Limpeza" },
-  { value: "expediente", label: "Material de Expediente" },
-  { value: "cozinha", label: "Utensílios de Cozinha" },
-  { value: "permanente", label: "Material Permanente" },
-  { value: "agua", label: "Solicitação de Água" },
-  { value: "gas", label: "Solicitação de Gás" },
-  { value: "servico", label: "Serviços / Manutenção Predial" },
-  { value: "ti", label: "Serviços de T.I. / Suporte" }
-];
-
-const COLOR_OPTS = [
-  { value: "", label: "(Nenhuma)" },
-  { value: "Azul", label: "Azul" },
-  { value: "Preto", label: "Preto" },
-  { value: "Vermelho", label: "Vermelho" },
-  { value: "Verde", label: "Verde" },
-  { value: "Amarelo", label: "Amarelo" },
-  { value: "Branco", label: "Branco" }
-];
-
-const UNIT_OPTS = [
-  { value: "Unidade", label: "Unidade" },
-  { value: "Caixa", label: "Caixa" },
-  { value: "Fardo", label: "Fardo" },
-  { value: "Litro", label: "Litro" },
-  { value: "Pacote", label: "Pacote" },
-  { value: "Rolo", label: "Rolo" },
-  { value: "Resma", label: "Resma" },
-  { value: "Garrafão", label: "Garrafão" },
-  { value: "Botijão", label: "Botijão" },
-  { value: "Toner", label: "Toner" },
-  { value: "Refil", label: "Refil" }
+  { value: "limpeza",    icon: "🧹", label: "Limpeza" },
+  { value: "expediente", icon: "📝", label: "Expediente" },
+  { value: "cozinha",    icon: "🍽️", label: "Cozinha" },
+  { value: "permanente", icon: "🪑", label: "Permanente" },
+  { value: "agua",       icon: "💧", label: "Água" },
+  { value: "gas",        icon: "🔥", label: "Gás" },
+  { value: "servico",    icon: "🔧", label: "Serviços / Predial" },
+  { value: "ti",         icon: "💻", label: "T.I. / Suporte" }
 ];
 
 const CATALOG = [
@@ -429,391 +392,487 @@ const CATALOG = [
   { name: "Álcool 70%",        unit: "Unidade", cat: "limpeza" },
   { name: "Vassoura de palha", unit: "Unidade", cat: "limpeza" },
   { name: "Saco de lixo",      unit: "Pacote",  cat: "limpeza" },
-  
-  { name: "Papel A4",          unit: "Resma",   cat: "expediente" },
-  { name: "Caneta esferográfica", unit: "Caixa", cat: "expediente" },
-  { name: "Pincel para quadro branco", unit: "Caixa", cat: "expediente" },
-  { name: "Lápis",             unit: "Caixa",   cat: "expediente" },
-  { name: "Borracha",          unit: "Caixa",   cat: "expediente" },
-  
-  { name: "Copo descartável",  unit: "Pacote",  cat: "cozinha" },
-  { name: "Guardanapo de papel", unit: "Pacote", cat: "cozinha" },
-  { name: "Prato de vidro",    unit: "Unidade", cat: "cozinha" },
-  { name: "Colher de sopa",    unit: "Unidade", cat: "cozinha" },
-  
-  { name: "Água mineral",      unit: "Garrafão", cat: "agua" },
-  { name: "Gás de cozinha",    unit: "Botijão", cat: "gas" },
-  
+
+  { name: "Papel A4",                  unit: "Resma",   cat: "expediente" },
+  { name: "Caneta esferográfica",      unit: "Caixa",   cat: "expediente", hasColor: true },
+  { name: "Pincel para quadro branco", unit: "Caixa",   cat: "expediente", hasColor: true },
+  { name: "Lápis",                     unit: "Caixa",   cat: "expediente" },
+  { name: "Borracha",                  unit: "Caixa",   cat: "expediente" },
+
+  { name: "Copo descartável",    unit: "Pacote",  cat: "cozinha" },
+  { name: "Guardanapo de papel", unit: "Pacote",  cat: "cozinha" },
+  { name: "Prato de vidro",      unit: "Unidade", cat: "cozinha" },
+  { name: "Colher de sopa",      unit: "Unidade", cat: "cozinha" },
+
+  { name: "Água mineral",   unit: "Garrafão", cat: "agua" },
+  { name: "Gás de cozinha", unit: "Botijão",  cat: "gas" },
+
   { name: "Cadeira universitária", unit: "Unidade", cat: "permanente" },
-  { name: "Mesa de escritório", unit: "Unidade", cat: "permanente" },
-  { name: "Armário de aço",    unit: "Unidade", cat: "permanente" },
-  { name: "Ventilador de parede", unit: "Unidade", cat: "permanente" },
-  { name: "Geladeira",         unit: "Unidade", cat: "permanente" },
-  { name: "Ar condicionado",   unit: "Unidade", cat: "permanente" },
-
-  { name: "Manutenção de Ar Condicionado", unit: "Serviço", cat: "servico" },
-  { name: "Manutenção de Ventilador",      unit: "Serviço", cat: "servico" },
-  { name: "Manutenção de Geladeira",       unit: "Serviço", cat: "servico" },
-  { name: "Manutenção na Rede Elétrica",   unit: "Serviço", cat: "servico" },
-
-  { name: "Manutenção de CPU",             unit: "Serviço", cat: "ti" },
-  { name: "Manutenção de Impressora",      unit: "Serviço", cat: "ti" },
-  { name: "Manutenção de Scanner",         unit: "Serviço", cat: "ti" },
-  { name: "Troca de Toner",                unit: "Toner",   cat: "ti" },
-  { name: "Reabastecimento de Tinta",      unit: "Refil",   cat: "ti" }
+  { name: "Mesa de escritório",    unit: "Unidade", cat: "permanente" },
+  { name: "Armário de aço",        unit: "Unidade", cat: "permanente" },
+  { name: "Ventilador de parede",  unit: "Unidade", cat: "permanente" },
+  { name: "Geladeira",             unit: "Unidade", cat: "permanente" },
+  { name: "Ar condicionado",       unit: "Unidade", cat: "permanente" }
 ];
+
+const QUICK_SERVICES = {
+  servico: [
+    { icon: "❄️", title: "Ar-Condicionado (não gela / pingando)", name: "MANUTENÇÃO DE AR CONDICIONADO", desc: "Solicito visita técnica para manutenção corretiva do ar-condicionado, que apresenta ausência de refrigeração e/ou vazamento de água." },
+    { icon: "⚡", title: "Rede Elétrica (tomada / lâmpada / curto)", name: "MANUTENÇÃO NA REDE ELÉTRICA", desc: "Solicito reparo na rede elétrica (tomada/interruptor/lâmpada) que apresenta defeito, impossibilitando o uso seguro do ambiente." },
+    { icon: "🌀", title: "Manutenção de Ventilador", name: "MANUTENÇÃO DE VENTILADOR", desc: "Solicito manutenção corretiva de ventilador que apresenta defeito de funcionamento." },
+    { icon: "🧊", title: "Manutenção de Geladeira", name: "MANUTENÇÃO DE GELADEIRA", desc: "Solicito visita técnica para manutenção corretiva da geladeira da unidade escolar." },
+    { icon: "💧", title: "Hidráulica (vazamento / torneira / pia)", name: "MANUTENÇÃO HIDRÁULICA", desc: "Solicito manutenção hidráulica corretiva para verificação e reparo de vazamento de água nas instalações do prédio." },
+    { icon: "🌿", title: "Roço e Limpeza de Área Externa", name: "SERVIÇO DE ROÇO E LIMPEZA", desc: "Solicito o serviço de roço e limpeza da área externa da escola devido ao excesso de mato alto." }
+  ],
+  ti: [
+    { icon: "💻", title: "Computador / CPU (não liga / lento)", name: "MANUTENÇÃO DE CPU", unit: "Serviço", desc: "Solicito suporte técnico de T.I. para verificação de computador que não inicializa ou apresenta falhas.", needsModel: false },
+    { icon: "🖨️", title: "Manutenção de Impressora", name: "MANUTENÇÃO DE IMPRESSORA", unit: "Serviço", desc: "Solicito suporte técnico para manutenção de impressora que apresenta falhas na impressão.", needsModel: true },
+    { icon: "📄", title: "Manutenção de Scanner", name: "MANUTENÇÃO DE SCANNER", unit: "Serviço", desc: "Solicito suporte técnico para manutenção de scanner.", needsModel: true },
+    { icon: "🖤", title: "Troca de Toner", name: "TROCA DE TONER", unit: "Toner", desc: "Solicito troca de toner para impressora da unidade escolar.", needsModel: true },
+    { icon: "🎨", title: "Reabastecimento de Tinta", name: "REABASTECIMENTO DE TINTA", unit: "Refil", desc: "Solicito reabastecimento de tinta para impressora da unidade escolar.", needsModel: true }
+  ]
+};
 
 const $ = (id) => document.getElementById(id);
 
-let state = { school: "", manager: "", portaria: "", memoNumber: "", category: "", items: [], usedAI: false };
+let state = { school: "", manager: "", portaria: "", memoNumber: "", category: "", items: [] };
 let currentSchoolObj = null;
 
 function init(){
   setupSchoolDropdown();
-  initCustomDropdown("categoryInput", "categoryList", "categoryWrapper", () => CAT_OPTS, handleCategoryChange);
-  initCustomDropdown("catalogColorInput", "catalogColorList", "catalogColorWrapper", () => COLOR_OPTS, null);
-  initCustomDropdown("customColorInput", "customColorList", "customColorWrapper", () => COLOR_OPTS, null);
-  initCustomDropdown("customUnitInput", "customUnitList", "customUnitWrapper", () => UNIT_OPTS, null);
-  
-  initCustomDropdown("catalogInput", "catalogList", "catalogWrapper", getCatalogOptions, checkTiModelRequirement);
-
+  renderCategoryGrid();
+  loadSavedData();
   bindEvents();
   updateProgress();
 }
 
-function initCustomDropdown(inputId, listId, wrapperId, optionsFn, onSelect) {
-  const input = $(inputId);
-  const list = $(listId);
-  const wrapper = $(wrapperId);
+// ==========================================
+// MEMÓRIA AUTOMÁTICA (LocalStorage)
+// ==========================================
+function saveSchoolData() {
+  if (currentSchoolObj) {
+    localStorage.setItem("semed_school_name", currentSchoolObj.name);
+    const checkedVar = document.querySelector('input[name="schoolVariant"]:checked');
+    localStorage.setItem("semed_school_variant", checkedVar ? checkedVar.value : "0");
+  }
+  localStorage.setItem("semed_manager", state.manager);
+  localStorage.setItem("semed_portaria", state.portaria);
+  $("savedBadge").classList.remove("hidden");
+}
 
-  const render = (filter) => {
-    const options = optionsFn();
-    list.innerHTML = "";
-    const filtered = options.filter(o => o.label.toLowerCase().includes(filter.toLowerCase()));
-    filtered.forEach(o => {
-      const div = document.createElement("div");
-      div.className = "px-4 py-2 text-sm hover:bg-[var(--surface-muted)] cursor-pointer border-b border-gray-100 last:border-0 truncate";
-      div.textContent = o.label;
-      div.onclick = () => {
-        input.value = o.label;
-        input.dataset.value = o.value;
-        if(o.unit) input.dataset.unit = o.unit;
-        list.classList.add("hidden");
-        if(onSelect) onSelect(o);
-      };
-      list.appendChild(div);
-    });
-    if(filtered.length === 0) list.innerHTML = '<div class="px-4 py-3 text-sm text-gray-400">Nenhum resultado...</div>';
-  };
+function loadSavedData() {
+  const savedSchool = localStorage.getItem("semed_school_name");
+  const savedVar = parseInt(localStorage.getItem("semed_school_variant") || "0");
+  const savedManager = localStorage.getItem("semed_manager");
+  const savedPortaria = localStorage.getItem("semed_portaria");
+  const lastMemo = localStorage.getItem("semed_last_memo");
 
-  input.addEventListener("click", () => { render(""); list.classList.remove("hidden"); });
-  input.addEventListener("input", (e) => {
-    input.dataset.value = "";
-    render(e.target.value);
-    list.classList.remove("hidden");
-    if(onSelect) onSelect(null);
-  });
-
-  document.addEventListener("click", (e) => {
-    if (wrapper && !wrapper.contains(e.target)) {
-      list.classList.add("hidden");
-      const options = optionsFn();
-      const exists = options.find(o => o.label === input.value);
-      if (!exists && input.value !== "") {
-        input.value = "";
-        input.dataset.value = "";
-        if(onSelect) onSelect(null);
+  if (savedSchool) {
+    const found = SCHOOLS.find(s => s.name === savedSchool);
+    if (found) {
+      applySchoolSelection(found, savedVar, false);
+      if (savedManager !== null) {
+        $("managerInput").value = savedManager;
+        state.manager = savedManager;
       }
+      if (savedPortaria !== null) {
+        $("portariaInput").value = savedPortaria;
+        state.portaria = savedPortaria;
+      }
+      $("savedBadge").classList.remove("hidden");
     }
-  });
+  }
+
+  if (lastMemo) {
+    const num = parseInt(lastMemo.replace(/\D/g, ""), 10);
+    if (!isNaN(num)) {
+      const nextMemo = String(num + 1).padStart(3, "0");
+      $("memoNumberInput").value = nextMemo;
+      state.memoNumber = nextMemo;
+      $("memoAutoHint").classList.remove("hidden");
+    }
+  }
+}
+
+function clearSavedSchool() {
+  localStorage.removeItem("semed_school_name");
+  localStorage.removeItem("semed_school_variant");
+  localStorage.removeItem("semed_manager");
+  localStorage.removeItem("semed_portaria");
+  currentSchoolObj = null;
+  state.school = ""; state.manager = ""; state.portaria = "";
+  $("schoolSearchInput").value = "";
+  $("managerInput").value = "";
+  $("portariaInput").value = "";
+  $("variantSelectorBlock").classList.add("hidden");
+  $("savedBadge").classList.add("hidden");
+  updateProgress();
+}
+
+// ==========================================
+// ESCOLAS (STEP 1)
+// ==========================================
+function applySchoolSelection(s, variantIdx = 0, autoSave = true) {
+  $("schoolSearchInput").value = s.name;
+  currentSchoolObj = s;
+  $("schoolDropdownList").classList.add("hidden");
+  const variantBlock = $("variantSelectorBlock");
+
+  if (s.variants) {
+    let html = '<label class="field-label block mb-2 text-[var(--navy)]">Origem do Memorando</label><div class="flex gap-4">';
+    s.variants.forEach((v, i) => {
+      html += `<label class="flex items-center gap-1.5 text-sm cursor-pointer"><input type="radio" name="schoolVariant" value="${i}" ${i === variantIdx ? 'checked' : ''} class="accent-[var(--navy)]" onchange="selectVariant(${i})"> <span class="font-medium">${v.label}</span></label>`;
+    });
+    html += '</div>';
+    variantBlock.innerHTML = html;
+    variantBlock.classList.remove("hidden");
+    selectVariant(variantIdx, autoSave);
+  } else {
+    variantBlock.innerHTML = "";
+    variantBlock.classList.add("hidden");
+    state.school = s.name.toUpperCase();
+    $("managerInput").value = s.director;
+    state.manager = s.director;
+    if (autoSave) saveSchoolData();
+    updateProgress();
+  }
 }
 
 function setupSchoolDropdown() {
   const schoolInput = $("schoolSearchInput");
   const schoolList = $("schoolDropdownList");
-  const variantBlock = $("variantSelectorBlock");
 
   function renderSchoolList(filter = "") {
     schoolList.innerHTML = "";
     const filtered = SCHOOLS.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()));
-    
     filtered.forEach(s => {
       const div = document.createElement("div");
       div.className = "px-4 py-2 text-sm hover:bg-[var(--surface-muted)] cursor-pointer border-b border-gray-100 last:border-0 truncate";
       div.textContent = s.name;
-      div.onclick = () => {
-        schoolInput.value = s.name;
-        currentSchoolObj = s;
-        schoolList.classList.add("hidden");
-
-        if (s.variants) {
-          let html = '<label class="field-label block mb-2 text-[var(--navy)]">Origem do Memorando</label><div class="flex gap-4">';
-          s.variants.forEach((v, i) => {
-            html += `<label class="flex items-center gap-1.5 text-sm cursor-pointer"><input type="radio" name="schoolVariant" value="${i}" ${i===0?'checked':''} class="accent-[var(--navy)]" onchange="selectVariant(${i})"> <span class="font-medium">${v.label}</span></label>`;
-          });
-          html += '</div>';
-          variantBlock.innerHTML = html;
-          variantBlock.classList.remove("hidden");
-          selectVariant(0);
-        } else {
-          variantBlock.innerHTML = "";
-          variantBlock.classList.add("hidden");
-          state.school = s.name.toUpperCase();
-          $("managerInput").value = s.director;
-          state.manager = s.director;
-          updateProgress();
-        }
-      };
+      div.onclick = () => applySchoolSelection(s, 0, true);
       schoolList.appendChild(div);
     });
     if (filtered.length === 0) schoolList.innerHTML = '<div class="px-4 py-3 text-sm text-gray-400">Nenhuma escola encontrada...</div>';
   }
 
   schoolInput.addEventListener("click", () => { renderSchoolList(""); schoolList.classList.remove("hidden"); });
-  schoolInput.addEventListener("input", (e) => { 
-    currentSchoolObj = null; state.school = ""; $("managerInput").value = ""; state.manager = "";
-    variantBlock.classList.add("hidden"); variantBlock.innerHTML = "";
-    renderSchoolList(e.target.value); schoolList.classList.remove("hidden"); updateProgress();
+  schoolInput.addEventListener("input", (e) => {
+    currentSchoolObj = null; state.school = "";
+    $("variantSelectorBlock").classList.add("hidden");
+    renderSchoolList(e.target.value);
+    schoolList.classList.remove("hidden");
+    updateProgress();
   });
 
   document.addEventListener("click", (e) => {
-    const wrapper = $("schoolDropdownWrapper");
-    if (wrapper && !wrapper.contains(e.target)) {
+    if (!$("schoolDropdownWrapper").contains(e.target)) {
       schoolList.classList.add("hidden");
-      if (!currentSchoolObj && schoolInput.value !== "") {
-        schoolInput.value = ""; state.school = ""; $("managerInput").value = ""; state.manager = ""; variantBlock.classList.add("hidden"); updateProgress();
-      }
     }
   });
 }
 
-function selectVariant(index) {
-  const v = currentSchoolObj.variants[index];
+function selectVariant(index, autoSave = true) {
+  const v = currentSchoolObj.variants[index] || currentSchoolObj.variants[0];
   state.school = (currentSchoolObj.name + v.suffix).toUpperCase();
   $("managerInput").value = v.director;
   state.manager = v.director;
+  if (autoSave) saveSchoolData();
   updateProgress();
 }
 
-function getCatalogOptions() {
-  return CATALOG
-    .filter(c => state.category === "" || c.cat === state.category)
-    .map(c => ({ value: c.name, label: c.name, unit: c.unit }));
-}
-
-function handleCategoryChange(item) {
-  const newVal = item ? item.value : "";
-  if (state.items.length > 0 && newVal !== state.category && newVal !== "") {
-    const oldCat = CAT_OPTS.find(c => c.value === state.category);
-    $("categoryInput").value = oldCat ? oldCat.label : "";
-    $("categoryInput").dataset.value = state.category;
-    alert("Remova todos os itens da tabela antes de trocar de categoria.");
-    return;
-  }
-  
-  state.category = newVal;
-  const isSrvOrTi = state.category === 'servico' || state.category === 'ti';
-  
-  if(state.category === 'expediente') {
-    $("colorFieldBlock").classList.remove("hidden");
-    $("customColorFieldBlock").classList.remove("hidden");
-  } else {
-    $("colorFieldBlock").classList.add("hidden");
-    $("customColorFieldBlock").classList.add("hidden");
-    $("catalogColorInput").value = ""; $("catalogColorInput").dataset.value = "";
-    $("customColorInput").value = ""; $("customColorInput").dataset.value = "";
-  }
-
-  $("catalogQtyLabel").innerText = "QTD.";
-  $("catalogQty").type = "number";
-  $("catalogQty").value = "1";
-  $("catalogQty").placeholder = "";
-
-  const custLabel = $("customQtyLabel");
-  if(custLabel) custLabel.innerText = isSrvOrTi ? "DESCRIÇÃO / DETALHES" : "QTD.";
-  $("customQty").type = isSrvOrTi ? "text" : "number";
-  $("customQty").value = isSrvOrTi ? "" : "1";
-  $("customQty").placeholder = isSrvOrTi ? "Ex: Conserto da porta..." : "";
-  
-  const custNameLabel = $("customNameLabel");
-  if(custNameLabel) custNameLabel.innerText = isSrvOrTi ? "NOME DO SERVIÇO" : "NOME DO PRODUTO";
-
-  // Controle de visibilidade do Assistente Offline
-  if(isSrvOrTi) {
-    $("customUnitBlock").classList.add("hidden");
-    const thLabel = $("tableQtyHeader");
-    if(thLabel) thLabel.innerText = "QTD / DETALHES";
-    if(state.category === 'ti') { $("tiModelBlock").classList.remove("hidden"); }
-    else { $("tiModelBlock").classList.add("hidden"); }
-    
-    $("quickTemplateBlock").classList.remove("hidden"); // MOSTRA AS SUGESTÕES RÁPIDAS
-  } else {
-    $("customUnitBlock").classList.remove("hidden");
-    const thLabel = $("tableQtyHeader");
-    if(thLabel) thLabel.innerText = "QTD.";
-    $("tiModelBlock").classList.add("hidden");
-    
-    $("quickTemplateBlock").classList.add("hidden"); // ESCONDE AS SUGESTÕES RÁPIDAS
-  }
-
-  $("catalogInput").value = ""; 
-  $("catalogInput").dataset.value = "";
-  
-  checkTiModelRequirement();
-  updateProgress();
-}
-
-function bindEvents(){
-  $("managerInput").addEventListener("input", e => { state.manager = e.target.value; updateProgress(); });
-  $("portariaInput").addEventListener("input", e => { state.portaria = e.target.value; updateProgress(); });
-  
-  $("memoNumberInput").addEventListener("input", e => { 
-    state.memoNumber = e.target.value; 
-    const memoInput = $("memoNumberInput");
-    memoInput.classList.remove("border-[var(--danger)]", "ring-2", "ring-red-200");
-    const errorMsg = $("memoErrorMsg");
-    if(errorMsg) errorMsg.remove();
-    updateProgress(); 
+// ==========================================
+// CATEGORIAS EM BOTÕES GRANDES (STEP 2)
+// ==========================================
+function renderCategoryGrid() {
+  const grid = $("categoryGrid");
+  grid.innerHTML = "";
+  CAT_OPTS.forEach(c => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `cat-btn ${state.category === c.value ? 'active' : ''}`;
+    btn.innerHTML = `<span class="text-2xl">${c.icon}</span><span class="text-xs sm:text-sm font-bold text-[var(--navy)]">${c.label}</span>`;
+    btn.onclick = () => selectCategory(c.value);
+    grid.appendChild(btn);
   });
-  
-  $("addCatalogItemBtn").addEventListener("click", onAddCatalogItem);
-  $("addCustomItemBtn").addEventListener("click", onAddCustomItem);
-  $("clearFormBtn").addEventListener("click", () => { if(confirm("Limpar tudo?")) location.reload(); });
-  $("generateWordBtn").addEventListener("click", processWord);
 }
 
-function checkTiModelRequirement() {
-  const isTI = state.category === 'ti';
-  const val = ($("catalogInput").value || "").toLowerCase();
-  const needsModel = val.includes("toner") || val.includes("tinta") || val.includes("impressora") || val.includes("scanner");
-  
-  if (isTI && needsModel) {
-    $("tiModelBlock").classList.remove("hidden");
-  } else {
-    $("tiModelBlock").classList.add("hidden");
+function selectCategory(newVal) {
+  if (state.category === newVal) return;
+  if (state.items.length > 0) {
+    if (!confirm("Trocar de categoria vai limpar os itens já escolhidos. Continuar?")) return;
+    state.items = [];
   }
-}
 
-function onAddCatalogItem(){
-  let name = $("catalogInput").value;
-  if (!name) return;
-  
-  const unit = $("catalogInput").dataset.unit;
-  const color = $("catalogColorInput").value;
-  const qtyVal = parseInt($("catalogQty").value) || 1;
+  state.category = newVal;
+  renderCategoryGrid();
+
   const isSrvOrTi = state.category === 'servico' || state.category === 'ti';
-  
-  const valLower = name.toLowerCase();
-  const needsModel = valLower.includes("toner") || valLower.includes("tinta") || valLower.includes("impressora") || valLower.includes("scanner");
-  
-  if (state.category === 'ti' && needsModel) {
-    const model = $("tiModelInput").value.trim();
-    if (!model) { alert("Para este item de T.I. (Impressora, Scanner, Toner, Tinta), é obrigatório preencher a Marca/Modelo."); return; }
-    name += ` (${model})`;
+  $("noCategoryNote").classList.add("hidden");
+  $("itemPickerBlock").classList.remove("hidden");
+
+  if (isSrvOrTi) {
+    $("marketBlock").classList.add("hidden");
+    $("serviceBlock").classList.remove("hidden");
+    $("customUnitBlock").classList.add("hidden");
+    $("customColorBlock").classList.add("hidden");
+    $("customNameLabel").innerText = "NOME DO SERVIÇO";
+    $("customQtyLabel").innerText = "DESCRIÇÃO / DETALHES";
+    $("customQty").type = "text";
+    $("customQty").value = "";
+    $("customQty").placeholder = "Ex: Detalhe o problema...";
+    $("tableQtyHeader").innerText = "QTD / DETALHES";
+    $("tiModelAlert").classList[state.category === 'ti' ? 'remove' : 'add']('hidden');
+    renderQuickServices();
+  } else {
+    $("serviceBlock").classList.add("hidden");
+    $("marketBlock").classList.remove("hidden");
+    $("customUnitBlock").classList.remove("hidden");
+    $("customColorBlock").classList[state.category === 'expediente' ? 'remove' : 'add']('hidden');
+    $("customNameLabel").innerText = "NOME DO PRODUTO";
+    $("customQtyLabel").innerText = "QTD.";
+    $("customQty").type = "number";
+    $("customQty").value = "1";
+    $("customQty").placeholder = "";
+    $("tableQtyHeader").innerText = "QTD.";
+    $("marketSearch").value = "";
+    renderMarketGrid();
   }
 
-  if (color && state.category === 'expediente') { name += ` - ${color.toUpperCase()}`; }
-  
-  state.items.push({ name: name, unit: isSrvOrTi ? "Serviço" : unit, qty: qtyVal });
-  
-  $("catalogInput").value = ""; $("catalogInput").dataset.value = "";
-  $("catalogQty").value = 1; 
-  $("catalogColorInput").value = ""; $("catalogColorInput").dataset.value = "";
-  $("tiModelInput").value = "";
-  checkTiModelRequirement();
-  renderItemsTable(); updateProgress();
+  renderItemsTable();
+  updateProgress();
 }
 
-function onAddCustomItem(){
+// ==========================================
+// CATÁLOGO ESTILO MERCADO (STEP 3 - PRODUTOS)
+// ==========================================
+function renderMarketGrid(filter = "") {
+  const grid = $("marketGrid");
+  grid.innerHTML = "";
+  const items = CATALOG.filter(c => c.cat === state.category && c.name.toLowerCase().includes(filter.toLowerCase()));
+
+  items.forEach((c, idx) => {
+    const colorId = `mktColor_${idx}`;
+    const selectedColor = $(colorId) ? $(colorId).value : (c.hasColor ? "Azul" : "");
+    const fullName = c.hasColor && selectedColor ? `${c.name} - ${selectedColor.toUpperCase()}` : c.name;
+    const existing = state.items.find(it => it.name === fullName);
+    const qty = existing ? existing.qty : 0;
+
+    const div = document.createElement("div");
+    div.className = `market-item ${qty > 0 ? 'has-qty' : ''}`;
+    div.innerHTML = `
+      <div class="min-w-0 flex-1">
+        <div class="font-semibold text-sm text-[var(--ink)] truncate">${c.name}</div>
+        <div class="flex items-center gap-2 mt-0.5">
+          <span class="text-xs text-[var(--ink-soft)]">${c.unit}</span>
+          ${c.hasColor ? `
+            <select id="${colorId}" class="!w-auto !py-0.5 !px-2 text-xs" onchange="renderMarketGrid($('marketSearch').value)">
+              <option value="Azul" ${selectedColor==='Azul'?'selected':''}>Azul</option>
+              <option value="Preto" ${selectedColor==='Preto'?'selected':''}>Preto</option>
+              <option value="Vermelho" ${selectedColor==='Vermelho'?'selected':''}>Vermelho</option>
+              <option value="Verde" ${selectedColor==='Verde'?'selected':''}>Verde</option>
+            </select>
+          ` : ''}
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" class="qty-btn" onclick="changeMarketQty('${c.name}', '${c.unit}', ${c.hasColor ? `'${colorId}'` : 'null'}, -1)">−</button>
+        <span class="font-mono-num font-bold w-6 text-center text-sm">${qty}</span>
+        <button type="button" class="qty-btn" onclick="changeMarketQty('${c.name}', '${c.unit}', ${c.hasColor ? `'${colorId}'` : 'null'}, 1)">+</button>
+      </div>
+    `;
+    grid.appendChild(div);
+  });
+}
+
+function changeMarketQty(baseName, unit, colorSelectId, delta) {
+  const color = colorSelectId && $(colorSelectId) ? $(colorSelectId).value : "";
+  const fullName = color ? `${baseName} - ${color.toUpperCase()}` : baseName;
+  const idx = state.items.findIndex(it => it.name === fullName);
+
+  if (idx === -1 && delta > 0) {
+    state.items.push({ name: fullName, unit: unit, qty: 1 });
+  } else if (idx !== -1) {
+    state.items[idx].qty += delta;
+    if (state.items[idx].qty <= 0) state.items.splice(idx, 1);
+  }
+
+  renderMarketGrid($("marketSearch").value);
+  renderItemsTable();
+  updateProgress();
+}
+
+// ==========================================
+// SERVIÇOS PRONTOS (STEP 3 - SERVIÇOS / T.I.)
+// ==========================================
+function renderQuickServices() {
+  const grid = $("quickServiceGrid");
+  grid.innerHTML = "";
+  const list = QUICK_SERVICES[state.category] || [];
+
+  list.forEach((srv, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "flex items-center gap-3 p-3 rounded-xl border border-[var(--line)] bg-white hover:border-[var(--navy)] hover:bg-[#f8fafc] text-left transition-all cursor-pointer";
+    btn.innerHTML = `
+      <span class="text-2xl shrink-0">${srv.icon}</span>
+      <div class="min-w-0">
+        <div class="font-bold text-sm text-[var(--navy)] leading-tight">${srv.title}</div>
+        <div class="text-[11px] text-[var(--ink-soft)] mt-0.5">Clique para adicionar</div>
+      </div>
+    `;
+    btn.onclick = () => addQuickService(i);
+    grid.appendChild(btn);
+  });
+}
+
+function addQuickService(index) {
+  const srv = QUICK_SERVICES[state.category][index];
+  let finalName = srv.name;
+
+  if (state.category === 'ti' && srv.needsModel) {
+    const model = $("tiModelInput").value.trim();
+    if (!model) {
+      alert("Preencha primeiro a Marca e Modelo do equipamento na caixa vermelha acima!");
+      $("tiModelInput").focus();
+      return;
+    }
+    finalName += ` (${model})`;
+    $("tiModelInput").value = "";
+  }
+
+  state.items.push({ name: finalName, unit: srv.unit || "Serviço", qty: srv.desc });
+  renderItemsTable();
+  updateProgress();
+}
+
+// ==========================================
+// AVULSO & TABELA
+// ==========================================
+function onAddCustomItem() {
   let name = $("customName").value.trim();
   if (!name) return;
-  
+
   const isSrvOrTi = state.category === 'servico' || state.category === 'ti';
-  
-  let qtyVal = $("customQty").value;
-  if(typeof qtyVal === 'string') qtyVal = qtyVal.trim();
+  let qtyVal = $("customQty").value.trim();
   if (isSrvOrTi && qtyVal === "") qtyVal = "-";
-  if (!isSrvOrTi && (qtyVal === "" || isNaN(qtyVal))) qtyVal = 1;
-  
-  const color = $("customColorInput").value;
-  if (color && state.category === 'expediente') { name += ` - ${color.toUpperCase()}`; }
-  
-  const valLower = name.toLowerCase();
-  const needsModel = valLower.includes("toner") || valLower.includes("tinta") || valLower.includes("impressora") || valLower.includes("scanner");
-  
-  if (state.category === 'ti' && needsModel) {
-    const model = $("tiModelInput").value.trim();
-    if (!model) { alert("Para este item de T.I. (Impressora, Scanner, Toner, Tinta), é obrigatório preencher a Marca/Modelo."); return; }
-    name += ` (${model})`;
+  if (!isSrvOrTi) qtyVal = parseInt(qtyVal) > 0 ? parseInt(qtyVal) : 1;
+
+  if (state.category === 'expediente') {
+    const color = $("customColorSelect").value;
+    if (color) name += ` - ${color.toUpperCase()}`;
   }
 
-  let unit = isSrvOrTi ? "Serviço" : ($("customUnitInput").value || "Unidade");
-  state.items.push({ name, unit: unit, qty: qtyVal });
-  
-  $("customName").value = ""; 
-  $("customQty").value = isSrvOrTi ? "" : 1; 
-  $("customColorInput").value = ""; $("customColorInput").dataset.value = "";
-  $("tiModelInput").value = "";
-  renderItemsTable(); updateProgress();
+  if (state.category === 'ti') {
+    const low = name.toLowerCase();
+    if (low.includes("toner") || low.includes("tinta") || low.includes("impressora") || low.includes("scanner")) {
+      const model = $("tiModelInput").value.trim();
+      if (!model) {
+        alert("Preencha a Marca e Modelo do equipamento na caixa vermelha!");
+        $("tiModelInput").focus();
+        return;
+      }
+      name += ` (${model})`;
+      $("tiModelInput").value = "";
+    }
+  }
+
+  const unit = isSrvOrTi ? "Serviço" : $("customUnitSelect").value;
+  state.items.push({ name, unit, qty: qtyVal });
+
+  $("customName").value = "";
+  $("customQty").value = isSrvOrTi ? "" : "1";
+  renderItemsTable();
+  if (!isSrvOrTi) renderMarketGrid($("marketSearch").value);
+  updateProgress();
 }
 
-function removeItem(idx){ 
-  state.items.splice(idx, 1); 
-  renderItemsTable(); 
-  updateProgress(); 
+function removeItem(idx) {
+  state.items.splice(idx, 1);
+  renderItemsTable();
+  if (state.category && state.category !== 'servico' && state.category !== 'ti') {
+    renderMarketGrid($("marketSearch").value);
+  }
+  updateProgress();
 }
 
-function updateItemQty(idx, val){ 
+function updateItemQty(idx, val) {
   const isSrvOrTi = state.category === 'servico' || state.category === 'ti';
-  if (isSrvOrTi) {
-    state.items[idx].qty = val.trim();
-  } else {
-    state.items[idx].qty = parseInt(val) > 0 ? parseInt(val) : 1; 
-  }
-  updateProgress(); 
+  state.items[idx].qty = isSrvOrTi ? val.trim() : (parseInt(val) > 0 ? parseInt(val) : 1);
+  if (!isSrvOrTi) renderMarketGrid($("marketSearch").value);
+  updateProgress();
 }
 
-function renderItemsTable(){
-  const wrap = $("itemsTableWrap"); const body = $("itemsTableBody"); body.innerHTML = "";
-  if (state.items.length === 0){ wrap.classList.add("hidden"); return; }
+function renderItemsTable() {
+  const wrap = $("itemsTableWrap"), body = $("itemsTableBody");
+  body.innerHTML = "";
+  if (state.items.length === 0) { wrap.classList.add("hidden"); return; }
   wrap.classList.remove("hidden");
-  
+
   const isSrvOrTi = state.category === 'servico' || state.category === 'ti';
-  
   state.items.forEach((it, idx) => {
     const tr = document.createElement("tr");
-    
-    const inputHtml = isSrvOrTi 
-      ? `<input type="text" value="${it.qty}" class="!w-full !py-1 text-xs" onchange="updateItemQty(${idx}, this.value)">`
+    const inputHtml = isSrvOrTi
+      ? `<input type="text" value="${it.qty.replace(/"/g, '&quot;')}" class="!w-full !py-1 text-xs" onchange="updateItemQty(${idx}, this.value)">`
       : `<input type="number" min="1" value="${it.qty}" class="!w-20 !py-1" onchange="updateItemQty(${idx}, this.value)">`;
-
-    tr.innerHTML = `<td>${it.name}</td><td>${it.unit}</td>
+    tr.innerHTML = `
+      <td class="font-medium">${it.name}</td>
+      <td>${it.unit}</td>
       <td>${inputHtml}</td>
-      <td class="text-right"><button onclick="removeItem(${idx})" class="text-[var(--danger)] text-xs font-bold uppercase hover:underline">Remover</button></td>`;
+      <td class="text-right"><button type="button" onclick="removeItem(${idx})" class="text-[var(--danger)] text-xs font-bold uppercase hover:underline">Remover</button></td>
+    `;
     body.appendChild(tr);
   });
 }
 
-function updateProgress(){
-  const s1 = state.school && state.manager;
-  const s2 = !!state.category;
-  let s3 = state.items.length > 0;
+// ==========================================
+// DEDO-DURO & PROGRESSO
+// ==========================================
+function updateProgress() {
+  const missing = [];
+  if (!state.school) missing.push("selecionar a Escola");
+  if (!state.manager.trim()) missing.push("o Nome do(a) Gestor(a)");
+  if (!state.memoNumber.trim()) missing.push("o Nº do Memorando");
+  if (!state.category) missing.push("escolher uma Categoria");
+  else if (state.items.length === 0) missing.push("adicionar pelo menos 1 item");
 
-  if (s2) {
-      $("noCategoryNote").classList.add("hidden");
-      $("itemPickerBlock").classList.remove("hidden");
+  $("stepBadge1").classList.toggle("done", !!(state.school && state.manager.trim() && state.memoNumber.trim()));
+  $("stepBadge2").classList.toggle("done", !!state.category);
+  $("stepBadge3").classList.toggle("done", state.items.length > 0);
+
+  const helper = $("statusHelper");
+  if (missing.length > 0) {
+    helper.innerHTML = `<span class="text-[var(--danger)]">⚠️ Falta: ${missing.join(", ")}.</span>`;
+    $("generateWordBtn").disabled = true;
   } else {
-      $("noCategoryNote").classList.remove("hidden");
-      $("itemPickerBlock").classList.add("hidden");
+    helper.innerHTML = `<span class="text-[var(--consumo)] font-bold">✅ Tudo pronto! Pode baixar o memorando.</span>`;
+    $("generateWordBtn").disabled = false;
   }
-
-  const el1 = $("stepBadge1"); el1.classList.remove("done"); if(s1) el1.classList.add("done");
-  const el2 = $("stepBadge2"); el2.classList.remove("done"); if(s2) el2.classList.add("done");
-  const el3 = $("stepBadge3"); el3.classList.remove("done"); if(s3) el3.classList.add("done");
-
-  $("generateWordBtn").disabled = !(s1 && s2 && s3);
 }
 
+function bindEvents() {
+  $("managerInput").addEventListener("input", e => { state.manager = e.target.value; saveSchoolData(); updateProgress(); });
+  $("portariaInput").addEventListener("input", e => { state.portaria = e.target.value; saveSchoolData(); });
+  $("memoNumberInput").addEventListener("input", e => {
+    state.memoNumber = e.target.value;
+    $("memoAutoHint").classList.add("hidden");
+    updateProgress();
+  });
+  $("marketSearch").addEventListener("input", e => renderMarketGrid(e.target.value));
+  $("addCustomItemBtn").addEventListener("click", onAddCustomItem);
+  $("clearFormBtn").addEventListener("click", () => {
+    if (confirm("Limpar os itens escolhidos?")) {
+      state.items = [];
+      renderItemsTable();
+      if (state.category && state.category !== 'servico' && state.category !== 'ti') renderMarketGrid($("marketSearch").value);
+      updateProgress();
+    }
+  });
+  $("generateWordBtn").addEventListener("click", processWord);
+}
+
+// ==========================================
+// GERAÇÃO DO WORD
+// ==========================================
 function formatPlural(u, q) {
   if (q <= 1) return u.toUpperCase();
   let str = u.toUpperCase();
@@ -827,130 +886,77 @@ function formatPlural(u, q) {
 }
 
 async function processWord() {
-  if (!state.memoNumber || state.memoNumber.trim() === "") {
-    const memoInput = $("memoNumberInput");
-    memoInput.classList.add("border-[var(--danger)]", "ring-2", "ring-red-200");
-    memoInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    memoInput.focus();
-
-    let errorMsg = $("memoErrorMsg");
-    if (!errorMsg) {
-        errorMsg = document.createElement("div");
-        errorMsg.id = "memoErrorMsg";
-        errorMsg.className = "text-[var(--danger)] text-xs font-bold mt-1";
-        errorMsg.innerText = "Obrigatório para gerar o documento!";
-        memoInput.parentElement.appendChild(errorMsg);
-    }
-    return;
-  }
-
   const isTI = state.category === 'ti';
   const isSrv = state.category === 'servico';
-  let fileName = '';
-  
-  if (isTI) {
-      fileName = 'MODELO_MEMORANDO_TI.docx';
-  } else if (isSrv) {
-      fileName = 'MODELO_MEMORANDO_SERVICOS.docx';
-  } else {
-      fileName = state.items.length <= 7 ? 'MODELO_MEMORANDO_PRODUTOS_CURTO.docx' : 'MODELO_MEMORANDO_PRODUTOS_GRANDE.docx';
-  }
-  
+  let fileName = isTI ? 'MODELO_MEMORANDO_TI.docx'
+               : isSrv ? 'MODELO_MEMORANDO_SERVICOS.docx'
+               : (state.items.length <= 7 ? 'MODELO_MEMORANDO_PRODUTOS_CURTO.docx' : 'MODELO_MEMORANDO_PRODUTOS_GRANDE.docx');
+
   try {
     const response = await fetch('./' + fileName, { cache: 'no-store' });
     if (!response.ok) throw new Error("Arquivo não encontrado.");
     const arrayBuffer = await response.arrayBuffer();
-    
+
     const zip = new PizZip(arrayBuffer);
     const doc = new window.docxtemplater(zip, { paragraphLoop: true, linebreaks: true });
 
     const h = new Date();
     const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-    
+
     let limpo = state.school.replace(/E\.M\.E\.B\.\s*/gi, '').replace(/EMEB\s*/gi, '').replace(/I\.E\.I\s*/gi, '').replace(/Prof\.\s*/gi, '').replace(/Cônego\s*/gi, '').replace(/Dom\s*/gi, '').replace(/Professora\s*/gi, '');
-    let palavras = limpo.split(/[\s\(\)]+/);
     let sigla = "";
-    palavras.forEach(p => {
-      if (!['de', 'da', 'do', 'das', 'dos', 'e', '-'].includes(p.toLowerCase()) && p.length > 0) {
-        sigla += p[0].toUpperCase();
-      }
+    limpo.split(/[\s\(\)]+/).forEach(p => {
+      if (!['de', 'da', 'do', 'das', 'dos', 'e', '-'].includes(p.toLowerCase()) && p.length > 0) sigla += p[0].toUpperCase();
     });
 
     let assuntoTxt = "";
     if (isSrv || isTI) {
-        assuntoTxt = state.items[0].name.toUpperCase();
+      assuntoTxt = state.items[0].name.toUpperCase();
     } else {
-        switch(state.category) {
-            case 'limpeza': assuntoTxt = 'MATERIAIS DE LIMPEZA'; break;
-            case 'expediente': assuntoTxt = 'MATERIAIS DE EXPEDIENTE'; break;
-            case 'permanente': assuntoTxt = 'MATERIAIS PERMANENTES'; break;
-            case 'cozinha': assuntoTxt = 'UTENSÍLIOS DE COZINHA'; break;
-            case 'agua': assuntoTxt = 'FORNECIMENTO DE ÁGUA'; break;
-            case 'gas': assuntoTxt = 'FORNECIMENTO DE GÁS'; break;
-        }
+      const mapAssunto = {
+        limpeza: 'MATERIAIS DE LIMPEZA', expediente: 'MATERIAIS DE EXPEDIENTE',
+        permanente: 'MATERIAIS PERMANENTES', cozinha: 'UTENSÍLIOS DE COZINHA',
+        agua: 'FORNECIMENTO DE ÁGUA', gas: 'FORNECIMENTO DE GÁS'
+      };
+      assuntoTxt = mapAssunto[state.category] || 'MATERIAIS';
     }
 
     const itensWord = state.items.map((it, idx) => {
       const numStr = String(idx + 1).padStart(2, '0');
       const prodStr = (it.name || '').toUpperCase();
       let qtdStr = "";
-      
       if (isSrv || isTI) {
-          if (!isNaN(it.qty) && it.qty !== "" && it.qty !== "-") {
-              const q = parseInt(it.qty);
-              const u = it.unit || 'SERVIÇO';
-              qtdStr = `${String(q).padStart(2, '0')} ${formatPlural(u, q)}`;
-          } else {
-              qtdStr = String(it.qty).toUpperCase();
-          }
+        if (!isNaN(it.qty) && it.qty !== "" && it.qty !== "-") {
+          const q = parseInt(it.qty);
+          qtdStr = `${String(q).padStart(2, '0')} ${formatPlural(it.unit || 'SERVIÇO', q)}`;
+        } else {
+          qtdStr = String(it.qty).toUpperCase();
+        }
       } else {
-          const q = parseInt(it.qty) || 1;
-          const u = it.unit || 'UNIDADE';
-          qtdStr = `${String(q).padStart(2, '0')} ${formatPlural(u, q)}`;
+        const q = parseInt(it.qty) || 1;
+        qtdStr = `${String(q).padStart(2, '0')} ${formatPlural(it.unit || 'UNIDADE', q)}`;
       }
-      
       return { NUM: numStr, PRODUTO: prodStr, PRODUTOS: prodStr, APARELHO: prodStr, QTD: qtdStr, QUANTIDADE: qtdStr };
     });
 
-    let tiServico = "MANUTENÇÃO";
-    let tiDao = "DE";
-    let tiAparelho = "EQUIPAMENTOS DE T.I.";
-
+    let tiServico = "MANUTENÇÃO", tiDao = "DE", tiAparelho = "EQUIPAMENTOS DE T.I.";
     if (isTI && state.items.length > 0) {
-        let firstItemName = state.items[0].name.toLowerCase();
-        if (firstItemName.includes("cpu")) {
-            tiServico = "MANUTENÇÃO"; tiDao = "DA"; tiAparelho = "CPU";
-        } else if (firstItemName.includes("impressora")) {
-            tiServico = "MANUTENÇÃO"; tiDao = "DA"; tiAparelho = "IMPRESSORA";
-        } else if (firstItemName.includes("scanner")) {
-            tiServico = "MANUTENÇÃO"; tiDao = "DO"; tiAparelho = "SCANNER";
-        } else if (firstItemName.includes("toner")) {
-            tiServico = "TROCA"; tiDao = "DE"; tiAparelho = "TONER";
-        } else if (firstItemName.includes("tinta") || firstItemName.includes("refil")) {
-            tiServico = "REABASTECIMENTO"; tiDao = "DE"; tiAparelho = "TINTA";
-        } else {
-            tiServico = "REALIZAÇÃO"; tiDao = "DE"; tiAparelho = state.items[0].name.toUpperCase();
-        }
+      const first = state.items[0].name.toLowerCase();
+      if (first.includes("cpu")) { tiServico = "MANUTENÇÃO"; tiDao = "DA"; tiAparelho = "CPU"; }
+      else if (first.includes("impressora")) { tiServico = "MANUTENÇÃO"; tiDao = "DA"; tiAparelho = "IMPRESSORA"; }
+      else if (first.includes("scanner")) { tiServico = "MANUTENÇÃO"; tiDao = "DO"; tiAparelho = "SCANNER"; }
+      else if (first.includes("toner")) { tiServico = "TROCA"; tiDao = "DE"; tiAparelho = "TONER"; }
+      else if (first.includes("tinta") || first.includes("refil")) { tiServico = "REABASTECIMENTO"; tiDao = "DE"; tiAparelho = "TINTA"; }
+      else { tiServico = "REALIZAÇÃO"; tiDao = "DE"; tiAparelho = state.items[0].name.toUpperCase(); }
     }
 
-    let espacosExtras = "";
-    if (state.items.length <= 7) {
-        const entersNecessarios = 7 - state.items.length;
-        espacosExtras = "\n".repeat(entersNecessarios);
-    }
-
-    let formatMemo = state.memoNumber.trim().replace(/^\d+/, match => match.padStart(2, '0'));
-    
-    // Como a IA foi removida, o corpo do memorando usará o texto base ou vazio
-    let textoRespostaAI = "";
-    if (state.items.length > 0) {
-        textoRespostaAI = state.items[0].qty;
-    }
+    const espacosExtras = state.items.length <= 7 ? "\n".repeat(7 - state.items.length) : "";
+    const formatMemo = state.memoNumber.trim().replace(/^\d+/, m => m.padStart(2, '0'));
 
     doc.render({
       "NÚMERO MEMORANDO": formatMemo,
       "SIGLA ESCOLA": sigla,
-      "DIA": h.getDate().toString().padStart(2,'0'),
+      "DIA": h.getDate().toString().padStart(2, '0'),
       "MÊS": meses[h.getMonth()],
       "NOME DA ESCOLA": state.school,
       "NOME GESTOR(A)": state.manager.toUpperCase(),
@@ -960,39 +966,33 @@ async function processWord() {
       "SERVICO": tiServico,
       "DA(O)": tiDao,
       "APARELHO": tiAparelho,
-      "resposta AI": textoRespostaAI,
       "itens": itensWord
     });
 
     const out = doc.getZip().generate({ type: "blob", mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
-    
-    let nomeArquivo = `MEMO ${formatMemo} - SOLICITAÇÃO DE ${assuntoTxt} - ${sigla}.docx`;
-    nomeArquivo = nomeArquivo.replace(/[\\/:*?"<>|]/g, '-');
-    
+    let nomeArquivo = `MEMO ${formatMemo} - SOLICITAÇÃO DE ${assuntoTxt} - ${sigla}.docx`.replace(/[\\/:*?"<>|]/g, '-');
     saveAs(out, nomeArquivo);
-    
+
+    // Salva o número do memorando e já prepara o próximo
+    localStorage.setItem("semed_last_memo", formatMemo);
+    const nextNum = parseInt(formatMemo.replace(/\D/g, ""), 10);
+    if (!isNaN(nextNum)) {
+      const nextStr = String(nextNum + 1).padStart(3, "0");
+      $("memoNumberInput").value = nextStr;
+      state.memoNumber = nextStr;
+      $("memoAutoHint").classList.remove("hidden");
+    }
+
   } catch (error) {
     alert("ERRO: O arquivo " + fileName + " não foi encontrado no GitHub.");
     console.error(error);
   }
 }
 
-// ==========================================
-// BLOQUEIO DE CURIOSOS
-// ==========================================
-document.addEventListener('contextmenu', event => event.preventDefault());
-document.addEventListener('keydown', event => {
-  if (event.keyCode === 123) {
-    event.preventDefault();
-    return false;
-  }
-  if (event.ctrlKey && event.shiftKey && (event.keyCode === 73 || event.keyCode === 74)) {
-    event.preventDefault();
-    return false;
-  }
-  if (event.ctrlKey && event.keyCode === 85) {
-    event.preventDefault();
-    return false;
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || (e.ctrlKey && e.keyCode === 85)) {
+    e.preventDefault(); return false;
   }
 });
 
