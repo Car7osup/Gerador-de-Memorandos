@@ -62,10 +62,22 @@
   }
   input:focus, select:focus{ outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(26,58,92,0.15); }
 
+  /* Alerta visual do botão dedo-duro */
+  .field-error-flash{
+    border-color: var(--danger) !important;
+    box-shadow: 0 0 0 4px rgba(185, 28, 28, 0.28) !important;
+    animation: shakeErr .38s ease-in-out;
+  }
+  @keyframes shakeErr{
+    0%, 100%{transform:translateX(0);}
+    20%, 60%{transform:translateX(-5px);}
+    40%, 80%{transform:translateX(5px);}
+  }
+
   .btn{ display:inline-flex; align-items:center; gap:8px; justify-content:center; padding:9px 16px; border-radius:8px; font-weight:600; font-size:13.5px; cursor:pointer; transition: transform .08s, box-shadow .15s, background .15s; border:1px solid transparent; }
   .btn:active{transform:scale(0.97);}
   .btn-primary{background:#1a3a5c; color:#fff;} .btn-primary:hover{background:#0e2338;} .btn-primary:disabled{background:#64748b; opacity:.5; cursor:not-allowed;}
-  .btn-gold{background:var(--gold); color:#fff;} .btn-gold:hover{filter:brightness(.92);} .btn-gold:disabled{background:#94a3b8; opacity:.55; cursor:not-allowed;}
+  .btn-gold{background:var(--gold); color:#fff;} .btn-gold:hover{filter:brightness(.92);}
   .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink-soft);} .btn-ghost:hover{background:var(--hover-bg); color:var(--ink);}
   .btn-danger-ghost{background:transparent; color:var(--danger); border-color:var(--danger);} .btn-danger-ghost:hover{background:var(--danger-bg);}
 
@@ -131,7 +143,7 @@
   .a4-paper .a4-sign-line{ border-color:#1f2937 !important; }
 
   /* Toast */
-  #toastContainer{position:fixed; top:18px; right:18px; z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none;}
+  #toastContainer{position:fixed; top:18px; right:18px; z-index:9999; display:flex; flex-direction:column; gap:8px; pointer-events:none; max-width:calc(100vw - 36px);}
   .toast{
     pointer-events:auto; padding:12px 16px; border-radius:10px; font-size:13.5px; font-weight:600;
     box-shadow:0 10px 25px rgba(0,0,0,0.2); display:flex; align-items:center; gap:8px;
@@ -147,7 +159,7 @@
   .custom-scrollbar::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 8px; }
 </style>
 </head>
-<body class="min-h-screen pb-28">
+<body class="min-h-screen pb-32">
 
   <div id="toastContainer"></div>
 
@@ -176,7 +188,7 @@
     <div class="space-y-5 min-w-0">
 
       <!-- STEP 1: CRACHÁ RECOLHÍVEL + FORMULÁRIO DA ESCOLA -->
-      <section class="card p-5 space-y-4">
+      <section class="card p-5 space-y-4" id="step1Card">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span id="stepBadge1" class="step-badge">1</span>
@@ -239,7 +251,7 @@
       </section>
 
       <!-- STEP 2: CATEGORIAS -->
-      <section class="card p-5 space-y-3">
+      <section class="card p-5 space-y-3" id="step2Card">
         <div class="flex items-center gap-2">
           <span id="stepBadge2" class="step-badge">2</span>
           <h2 class="font-bold text-[var(--navy)] text-sm sm:text-base">O que você precisa pedir?</h2>
@@ -248,7 +260,7 @@
       </section>
 
       <!-- STEP 3: ITENS / SERVIÇOS -->
-      <section class="card p-5 space-y-4">
+      <section class="card p-5 space-y-4" id="step3Card">
         <div class="flex items-center gap-2">
           <span id="stepBadge3" class="step-badge">3</span>
           <h2 class="font-bold text-[var(--navy)] text-sm sm:text-base" id="step3Title">Itens da Solicitação</h2>
@@ -361,18 +373,40 @@
   <div class="fixed bottom-0 inset-x-0 z-40 bg-[var(--surface)]/95 backdrop-blur border-t border-[var(--line)] shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5">
       <div id="statusHelper" class="text-xs sm:text-sm font-medium text-center sm:text-left"></div>
-      <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-        <button id="clearFormBtn" class="btn btn-danger-ghost !py-2 text-xs sm:text-sm">Limpar</button>
-        <button id="generateWordBtn" class="btn btn-gold !py-2.5 px-6 text-sm sm:text-base flex-1 sm:flex-none" disabled>
+      <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+        <button type="button" onclick="openPreviewModal()" class="btn btn-ghost !py-2 !px-3 text-xs sm:text-sm lg:hidden" title="Ver prévia do memorando">
+          👁️ Prévia
+        </button>
+        <button id="clearFormBtn" class="btn btn-danger-ghost !py-2 !px-3 text-xs sm:text-sm">Limpar</button>
+        <button id="generateWordBtn" class="btn btn-gold !py-2.5 px-5 sm:px-6 text-sm sm:text-base flex-1 sm:flex-none">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Gerar e Baixar Memorando
+          Gerar e Baixar
         </button>
       </div>
     </div>
   </div>
 
+  <!-- MODAL PRÉVIA MOBILE -->
+  <div id="previewModal" onclick="if(event.target===this) closePreviewModal()" class="fixed inset-0 bg-black/65 z-50 hidden flex items-center justify-center backdrop-blur-sm p-3 sm:p-4">
+    <div class="card w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="header-bar p-3.5 flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-2">
+          <h3 class="font-bold text-sm sm:text-base">📄 Prévia do Memorando</h3>
+          <span id="previewModelTagMobile" class="text-[10px] font-mono-num bg-white/15 px-2 py-0.5 rounded"></span>
+        </div>
+        <button onclick="closePreviewModal()" class="text-white/80 hover:text-white text-2xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="p-3 sm:p-4 overflow-y-auto custom-scrollbar bg-[var(--surface-muted)]">
+        <div class="a4-paper !p-5" id="a4PreviewMobile"></div>
+      </div>
+      <div class="p-3 border-t border-[var(--line)] flex justify-end bg-[var(--surface)] shrink-0">
+        <button onclick="closePreviewModal()" class="btn btn-primary !py-1.5 text-xs">Fechar prévia</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL HISTÓRICO -->
-  <div id="historyModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4">
+  <div id="historyModal" onclick="if(event.target===this) closeHistoryModal()" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center backdrop-blur-sm p-4">
     <div class="card w-full max-w-lg overflow-hidden shadow-2xl">
       <div class="header-bar p-4 flex justify-between items-center">
         <h3 class="font-bold text-base">🕘 Últimos Memorandos Gerados</h3>
@@ -616,10 +650,14 @@ const QUICK_SERVICES = {
 
 const $ = (id) => document.getElementById(id);
 
+// Remove acentos e deixa minúsculo pra busca inteligente
+function normalizeStr(str) {
+  return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
 let state = { school: "", manager: "", portaria: "", memoNumber: "", category: "", items: [] };
 let currentSchoolObj = null;
 let schoolCollapsed = false;
-// Memória persistente da cor/variação escolhida em cada item do catálogo
 let catalogSelections = {};
 
 function init() {
@@ -633,7 +671,7 @@ function init() {
 }
 
 // ==========================================
-// TOAST NOTIFICATIONS
+// TOAST + DEDO-DURO VISUAL
 // ==========================================
 function showToast(msg, type = "info") {
   const el = document.createElement("div");
@@ -644,7 +682,20 @@ function showToast(msg, type = "info") {
     el.style.opacity = "0";
     el.style.transition = "opacity .25s";
     setTimeout(() => el.remove(), 260);
-  }, 3200);
+  }, 3400);
+}
+
+function flashMissingElement(el, msg) {
+  showToast(msg, "error");
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "center" });
+  el.classList.remove("field-error-flash");
+  void el.offsetWidth;
+  el.classList.add("field-error-flash");
+  if (el.tagName === "INPUT" || el.tagName === "SELECT") {
+    setTimeout(() => el.focus({ preventScroll: true }), 250);
+  }
+  setTimeout(() => el.classList.remove("field-error-flash"), 2400);
 }
 
 // ==========================================
@@ -663,7 +714,20 @@ function toggleDarkMode() {
 }
 
 // ==========================================
-// HISTÓRICO (ÚLTIMOS 5)
+// PRÉVIA MOBILE (MODAL)
+// ==========================================
+function openPreviewModal() {
+  renderPreview();
+  $("a4PreviewMobile").innerHTML = $("a4Preview").innerHTML;
+  $("previewModelTagMobile").textContent = $("previewModelTag").textContent || "PRÉVIA";
+  $("previewModal").classList.remove("hidden");
+}
+function closePreviewModal() {
+  $("previewModal").classList.add("hidden");
+}
+
+// ==========================================
+// HISTÓRICO (ÚLTIMOS 5 + REPETIR PEDIDO)
 // ==========================================
 function getHistory() {
   try { return JSON.parse(localStorage.getItem("semed_history") || "[]"); }
@@ -684,16 +748,30 @@ function openHistoryModal() {
   if (hist.length === 0) {
     list.innerHTML = '<p class="text-sm text-[var(--ink-soft)] text-center py-6">Nenhum memorando gerado ainda neste computador.</p>';
   } else {
-    list.innerHTML = hist.map(h => `
-      <div class="p-3 rounded-lg bg-[var(--surface-muted)] border border-[var(--line)]">
-        <div class="flex justify-between items-center text-xs">
-          <span class="font-mono-num font-bold text-[var(--navy)]">MEMO Nº ${h.memo}</span>
-          <span class="text-[var(--ink-soft)]">${h.date}</span>
+    list.innerHTML = hist.map((h, i) => {
+      const canRepeat = h.category && Array.isArray(h.items) && h.items.length > 0;
+      const countText = canRepeat ? `${h.items.length} ${h.items.length === 1 ? 'item' : 'itens'}` : '';
+      return `
+        <div class="p-3 rounded-lg bg-[var(--surface-muted)] border border-[var(--line)] space-y-2">
+          <div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-mono-num font-bold text-[var(--navy)]">MEMO Nº ${h.memo}</span>
+              <span class="text-[var(--ink-soft)]">${h.date}</span>
+            </div>
+            <div class="font-semibold text-sm mt-1">${h.assunto}</div>
+            <div class="text-xs text-[var(--ink-soft)] mt-0.5 truncate">${h.school}</div>
+          </div>
+          ${canRepeat ? `
+            <div class="flex items-center justify-between pt-1.5 border-t border-[var(--line)]">
+              <span class="text-[11px] text-[var(--ink-soft)]">${countText}</span>
+              <button type="button" onclick="repeatHistoryOrder(${i})" class="px-2.5 py-1 rounded-md bg-[var(--navy)] text-white text-xs font-semibold hover:opacity-90 cursor-pointer transition">
+                🔁 Repetir pedido
+              </button>
+            </div>
+          ` : ''}
         </div>
-        <div class="font-semibold text-sm mt-1">${h.assunto}</div>
-        <div class="text-xs text-[var(--ink-soft)] mt-0.5 truncate">${h.school}</div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
   $("historyModal").classList.remove("hidden");
 }
@@ -703,6 +781,30 @@ function clearHistory() {
   updateHistoryBadge();
   openHistoryModal();
   showToast("Histórico limpo.", "info");
+}
+
+function repeatHistoryOrder(index) {
+  const hist = getHistory();
+  const h = hist[index];
+  if (!h || !h.category || !Array.isArray(h.items) || h.items.length === 0) return;
+
+  selectCategory(h.category, true);
+  state.items = JSON.parse(JSON.stringify(h.items));
+
+  // Se for T.I. com modelo entre parênteses, já preenche a caixinha vermelha
+  if (h.category === 'ti' && state.items[0] && state.items[0].name) {
+    const match = state.items[0].name.match(/\(([^)]+)\)/);
+    if (match) $("tiModelInput").value = match[1];
+  }
+
+  if (h.category === 'servico' || h.category === 'ti') renderQuickServices();
+  else renderMarketGrid("");
+  renderItemsTable();
+  updateProgress();
+  closeHistoryModal();
+
+  showToast(`🔁 Pedido repetido (${state.items.length} ${state.items.length === 1 ? 'item' : 'itens'})! Confira e clique em baixar.`, "success");
+  $("step3Card").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ==========================================
@@ -716,15 +818,16 @@ function collapseSchoolCard() {
   $("toggleSchoolEditBtn").classList.remove("hidden");
   syncBadgeText();
 }
+function expandSchoolCard() {
+  schoolCollapsed = false;
+  $("schoolBadgeView").classList.add("hidden");
+  $("schoolFormView").classList.remove("hidden");
+  $("toggleSchoolEditBtn").classList.add("hidden");
+  if (state.school) $("confirmSchoolBtn").classList.remove("hidden");
+}
 function toggleSchoolCard() {
-  schoolCollapsed = !schoolCollapsed;
-  if (schoolCollapsed) collapseSchoolCard();
-  else {
-    $("schoolBadgeView").classList.add("hidden");
-    $("schoolFormView").classList.remove("hidden");
-    $("toggleSchoolEditBtn").classList.add("hidden");
-    $("confirmSchoolBtn").classList.remove("hidden");
-  }
+  if (schoolCollapsed) expandSchoolCard();
+  else collapseSchoolCard();
 }
 function syncBadgeText() {
   $("badgeSchoolName").textContent = state.school;
@@ -763,8 +866,6 @@ function numeroPorExtenso(n, feminino = false) {
   }
   return partes.join(" e ");
 }
-
-function isUnidadeFeminina(u) { return ["UNIDADE", "CAIXA", "RESMA"].includes((u || "").toUpperCase()); }
 
 function formatPlural(u, q) {
   if (q <= 1) return u.toUpperCase();
@@ -830,16 +931,13 @@ function clearSavedSchool() {
   $("schoolSearchInput").value = ""; $("managerInput").value = ""; $("portariaInput").value = "";
   $("variantSelectorBlock").classList.add("hidden");
   $("confirmSchoolBtn").classList.add("hidden");
-  schoolCollapsed = false;
-  $("schoolBadgeView").classList.add("hidden");
-  $("schoolFormView").classList.remove("hidden");
-  $("toggleSchoolEditBtn").classList.add("hidden");
+  expandSchoolCard();
   showToast("Dados da escola limpos.", "info");
   updateProgress();
 }
 
 // ==========================================
-// ESCOLAS (STEP 1)
+// ESCOLAS (STEP 1) — BUSCA SEM ACENTO
 // ==========================================
 function applySchoolSelection(s, variantIdx = 0, autoSave = true) {
   $("schoolSearchInput").value = s.name;
@@ -872,7 +970,8 @@ function setupSchoolDropdown() {
   const schoolInput = $("schoolSearchInput"), schoolList = $("schoolDropdownList");
   function renderSchoolList(filter = "") {
     schoolList.innerHTML = "";
-    const filtered = SCHOOLS.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()));
+    const f = normalizeStr(filter);
+    const filtered = SCHOOLS.filter(s => normalizeStr(s.name).includes(f));
     filtered.forEach(s => {
       const div = document.createElement("div");
       div.className = "px-4 py-2 text-sm hover:bg-[var(--hover-bg)] cursor-pointer border-b border-[var(--line)] last:border-0 truncate";
@@ -924,10 +1023,12 @@ function toggleCustomSrvQty() {
   }
 }
 
-function selectCategory(newVal) {
-  if (state.category === newVal) return;
-  if (state.items.length > 0) {
+function selectCategory(newVal, force = false) {
+  if (!force && state.category === newVal) return;
+  if (!force && state.items.length > 0) {
     if (!confirm("Trocar de categoria vai limpar os itens já escolhidos. Continuar?")) return;
+    state.items = [];
+  } else if (force) {
     state.items = [];
   }
   state.category = newVal;
@@ -950,7 +1051,7 @@ function selectCategory(newVal) {
     $("customNameLabel").innerText = "NOME DO SERVIÇO";
     $("customName").placeholder = isTi ? "Ex: Formatação de notebook" : "Ex: Troca de fechadura";
     $("quickServiceHint").innerText = isTi
-      ? "⚡ Clique no (+) para escolher a quantidade:"
+      ? "⚡ Escolha apenas 1 serviço de T.I. por memorando:"
       : "⚡ Escolha apenas 1 tipo de serviço por memorando:";
     $("tiModelAlert").classList.toggle("hidden", !isTi);
     renderQuickServices();
@@ -971,7 +1072,7 @@ function selectCategory(newVal) {
 }
 
 // ==========================================
-// MERCADO (PRODUTOS) — COM MEMÓRIA DE COR/VARIAÇÃO
+// MERCADO (PRODUTOS) — BUSCA SEM ACENTO + MEMÓRIA
 // ==========================================
 function getCatalogSelection(c) {
   if (!catalogSelections[c.name]) {
@@ -1009,14 +1110,14 @@ function setCatalogVariant(globalIdx, val) {
 function renderMarketGrid(filter = "") {
   const grid = $("marketGrid");
   grid.innerHTML = "";
-  const f = filter.trim().toLowerCase();
+  const f = normalizeStr(filter.trim());
 
   const matches = [];
   CATALOG.forEach((c, globalIdx) => {
     if (c.cat !== state.category) return;
     if (!f) { matches.push({ c, globalIdx }); return; }
-    const inName = c.name.toLowerCase().includes(f);
-    const inVariants = c.variants && c.variants.some(v => v.full.toLowerCase().includes(f) || v.label.toLowerCase().includes(f));
+    const inName = normalizeStr(c.name).includes(f);
+    const inVariants = c.variants && c.variants.some(v => normalizeStr(v.full).includes(f) || normalizeStr(v.label).includes(f));
     if (inName || inVariants) matches.push({ c, globalIdx });
   });
 
@@ -1076,13 +1177,14 @@ function changeMarketQtyByIdx(globalIdx, delta) {
 }
 
 // ==========================================
-// SERVIÇOS E T.I. (SERVIÇOS BLOQUEADO CONTRA MISTO)
+// SERVIÇOS E T.I. (AMBOS BLOQUEADOS CONTRA MISTO)
 // ==========================================
 function renderQuickServices() {
   const grid = $("quickServiceGrid");
   grid.innerHTML = "";
   const list = QUICK_SERVICES[state.category] || [];
-  const hasActiveSrv = state.category === 'servico' && state.items.length > 0;
+  const isSingleOnly = state.category === 'servico' || state.category === 'ti';
+  const hasActiveSrv = isSingleOnly && state.items.length > 0;
   const activeSrvKey = hasActiveSrv ? (state.items[0].baseName || state.items[0].name) : null;
 
   list.forEach((srv, i) => {
@@ -1133,7 +1235,7 @@ function toggleGeneralService(index) {
   const idx = state.items.findIndex(it => it.baseName === srv.name);
 
   if (idx === -1) {
-    if (state.category === 'servico' && state.items.length > 0) {
+    if ((state.category === 'servico' || state.category === 'ti') && state.items.length > 0) {
       showToast("⚠️ Solicite apenas 1 serviço por memorando. Remova o atual para trocar.", "error");
       return;
     }
@@ -1163,15 +1265,14 @@ function changeServiceQty(index, delta) {
   let idx = state.items.findIndex(it => it.name === targetName);
   if (idx === -1) idx = state.items.findIndex(it => it.baseName === srv.name);
 
-  if (delta > 0 && idx === -1 && state.category === 'servico' && state.items.length > 0) {
+  if (delta > 0 && idx === -1 && (state.category === 'servico' || state.category === 'ti') && state.items.length > 0) {
     showToast("⚠️ Solicite apenas 1 serviço por memorando. Remova o atual para trocar.", "error");
     return;
   }
 
   if (delta > 0 && state.category === 'ti' && srv.needsModel && !model) {
     if (!state.items.find(it => it.baseName === srv.name)) {
-      showToast("⚠️ Preencha a Marca e Modelo na caixa vermelha primeiro!", "error");
-      $("tiModelInput").focus();
+      flashMissingElement($("tiModelInput"), "⚠️ Preencha a Marca e Modelo na caixa vermelha primeiro!");
       return;
     }
   }
@@ -1194,7 +1295,7 @@ function onAddCustomItem() {
   const isTi = state.category === 'ti';
   const isSrvOrTi = isSrv || isTi;
 
-  if (isSrv && state.items.length > 0) {
+  if (isSrvOrTi && state.items.length > 0) {
     showToast("⚠️ Solicite apenas 1 serviço por memorando. Remova o atual para adicionar outro.", "error");
     return;
   }
@@ -1207,10 +1308,10 @@ function onAddCustomItem() {
     if (color) name += ` - ${color.toUpperCase()}`;
   }
   if (isTi) {
-    const low = name.toLowerCase();
+    const low = normalizeStr(name);
     if (low.includes("toner") || low.includes("tinta") || low.includes("impressora") || low.includes("scanner")) {
       const model = $("tiModelInput").value.trim();
-      if (!model) { showToast("⚠️ Preencha a Marca e Modelo do equipamento!", "error"); $("tiModelInput").focus(); return; }
+      if (!model) { flashMissingElement($("tiModelInput"), "⚠️ Preencha a Marca e Modelo do equipamento!"); return; }
       name += ` (${model})`;
     }
   }
@@ -1324,7 +1425,6 @@ function buildDocData() {
   });
 
   // NO CORPO DE SERVIÇOS (ÚNICO POR MEMORANDO):
-  // Template Word: "...que seja realizada a {SOLICITAÇÃO DESEJADA} {DETALHE PARA SOLICITAÇÃO}, {pertencentes} a {NOME DA ESCOLA}..."
   let srvSolicitacao = "MANUTENÇÃO", srvDetalhe = "", srvPertencentes = "pertencente";
   if (isSrv && state.items.length > 0) {
     const it = state.items[0];
@@ -1352,7 +1452,7 @@ function buildDocData() {
     }
   }
 
-  // NO CORPO DE T.I.: COM EXTENSO MINÚSCULO
+  // NO CORPO DE T.I. (ÚNICO POR MEMORANDO): COM EXTENSO MINÚSCULO
   let tiServico = "MANUTENÇÃO", tiDao = "DE", tiAparelho = "EQUIPAMENTOS DE T.I.";
   if (isTI && state.items.length > 0) {
     const firstIt = state.items[0];
@@ -1466,10 +1566,8 @@ function updateProgress() {
   const helper = $("statusHelper");
   if (missing.length > 0) {
     helper.innerHTML = `<span class="text-[var(--danger)]">⚠️ Falta: ${missing.join(", ")}.</span>`;
-    $("generateWordBtn").disabled = true;
   } else {
     helper.innerHTML = `<span class="text-[var(--consumo)] font-bold">✅ Tudo pronto! Pode baixar o memorando.</span>`;
-    $("generateWordBtn").disabled = false;
   }
   renderPreview();
 }
@@ -1505,9 +1603,38 @@ function bindEvents() {
 }
 
 // ==========================================
-// DOWNLOAD WORD
+// VALIDAÇÃO DEDO-DURO + DOWNLOAD WORD
 // ==========================================
+function validateBeforeDownload() {
+  if (!state.school) {
+    expandSchoolCard();
+    flashMissingElement($("schoolSearchInput"), "⚠️ Selecione a sua Escola primeiro!");
+    return false;
+  }
+  if (!state.manager.trim()) {
+    expandSchoolCard();
+    flashMissingElement($("managerInput"), "⚠️ Preencha o Nome do(a) Gestor(a)!");
+    return false;
+  }
+  if (!state.memoNumber.trim()) {
+    const memoEl = schoolCollapsed ? $("memoNumberCompact") : $("memoNumberInput");
+    flashMissingElement(memoEl, "⚠️ Informe o Nº do Memorando!");
+    return false;
+  }
+  if (!state.category) {
+    flashMissingElement($("step2Card"), "⚠️ Escolha o tipo de pedido no Passo 2!");
+    return false;
+  }
+  if (state.items.length === 0) {
+    flashMissingElement($("step3Card"), "⚠️ Adicione pelo menos 1 item ou serviço no Passo 3!");
+    return false;
+  }
+  return true;
+}
+
 async function processWord() {
+  if (!validateBeforeDownload()) return;
+
   const { fileName, payload } = buildDocData();
   try {
     const response = await fetch('./' + fileName, { cache: 'no-store' });
@@ -1528,7 +1655,9 @@ async function processWord() {
       memo: payload["NÚMERO MEMORANDO"],
       assunto: `SOLICITAÇÃO DE ${payload["SOLICITAÇÃO"]}`,
       school: payload["NOME DA ESCOLA"],
-      date: `${payload["DIA"]}/${String(new Date().getMonth() + 1).padStart(2, '0')}`
+      date: `${payload["DIA"]}/${String(new Date().getMonth() + 1).padStart(2, '0')}`,
+      category: state.category,
+      items: JSON.parse(JSON.stringify(state.items))
     });
 
     localStorage.setItem("semed_last_memo", payload["NÚMERO MEMORANDO"]);
