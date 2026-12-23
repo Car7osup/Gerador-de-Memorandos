@@ -82,9 +82,10 @@
   .market-item{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface);
-    transition:border-color .15s, background .15s;
+    transition:border-color .15s, background .15s, opacity .15s;
   }
   .market-item.has-qty{border-color:var(--consumo); background:var(--consumo-bg);}
+  .market-item.srv-locked{opacity:0.45;}
 
   .qty-btn{
     width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center;
@@ -594,15 +595,15 @@ const CATALOG = [
   { name: "Ventilador de parede",          unit: "Unidade", cat: "permanente" }
 ];
 
-// isCountable: true = usa (- 0 +) com quantidade | false = botão Selecionar (sem "01 (um) SERVIÇO")
+// isCountable: true = usa (- 0 +) com quantidade | false = botão Selecionar (sem quantidade)
 const QUICK_SERVICES = {
   servico: [
     { icon: "❄️", title: "Manutenção de Ar-Condicionado", name: "MANUTENÇÃO DE AR CONDICIONADO", unit: "Unidade", isCountable: true },
     { icon: "🌀", title: "Manutenção de Ventilador",      name: "MANUTENÇÃO DE VENTILADOR",      unit: "Unidade", isCountable: true },
     { icon: "🧊", title: "Manutenção de Geladeira",       name: "MANUTENÇÃO DE GELADEIRA",       unit: "Unidade", isCountable: true },
-    { icon: "⚡", title: "Manutenção na Rede Elétrica",   name: "MANUTENÇÃO NA REDE ELÉTRICA",   unit: "Serviço", isCountable: false, solLabel: "MANUTENÇÃO", bodyDetail: "as instalações da REDE ELÉTRICA" },
-    { icon: "💧", title: "Manutenção Hidráulica",         name: "MANUTENÇÃO HIDRÁULICA",         unit: "Serviço", isCountable: false, solLabel: "MANUTENÇÃO", bodyDetail: "as instalações HIDRÁULICAS" },
-    { icon: "🌿", title: "Roçagem e Limpeza Externa",     name: "ROÇAGEM E LIMPEZA EXTERNA",     unit: "Serviço", isCountable: false, solLabel: "ROÇAGEM E LIMPEZA", bodyDetail: "as áreas externas" }
+    { icon: "⚡", title: "Manutenção na Rede Elétrica",   name: "MANUTENÇÃO NA REDE ELÉTRICA",   unit: "Serviço", isCountable: false, solLabel: "MANUTENÇÃO", bodyDetail: "DA REDE ELÉTRICA", vinculo: "referente" },
+    { icon: "💧", title: "Manutenção Hidráulica",         name: "MANUTENÇÃO HIDRÁULICA",         unit: "Serviço", isCountable: false, solLabel: "MANUTENÇÃO", bodyDetail: "DA REDE HIDRÁULICA", vinculo: "referente" },
+    { icon: "🌿", title: "Roçagem e Limpeza Externa",     name: "ROÇAGEM E LIMPEZA EXTERNA",     unit: "Serviço", isCountable: false, solLabel: "ROÇAGEM E LIMPEZA", bodyDetail: "DA ÁREA EXTERNA", vinculo: "referente" }
   ],
   ti: [
     { icon: "💻", title: "Manutenção de CPU",         name: "MANUTENÇÃO DE CPU",        unit: "Unidade", isCountable: true, needsModel: false },
@@ -775,12 +776,6 @@ function formatPlural(u, q) {
   if (str === 'SERVIÇO') return 'SERVIÇOS';
   if (!str.endsWith('S')) return str + 'S';
   return str;
-}
-
-function joinNatural(arr) {
-  if (arr.length <= 1) return arr[0] || "";
-  if (arr.length === 2) return `${arr[0]} e ${arr[1]}`;
-  return `${arr.slice(0, -1).join(", ")} e ${arr[arr.length - 1]}`;
 }
 
 // ==========================================
@@ -956,7 +951,7 @@ function selectCategory(newVal) {
     $("customName").placeholder = isTi ? "Ex: Formatação de notebook" : "Ex: Troca de fechadura";
     $("quickServiceHint").innerText = isTi
       ? "⚡ Clique no (+) para escolher a quantidade:"
-      : "⚡ Escolha a quantidade ou clique para selecionar:";
+      : "⚡ Escolha apenas 1 tipo de serviço por memorando:";
     $("tiModelAlert").classList.toggle("hidden", !isTi);
     renderQuickServices();
   } else {
@@ -1081,17 +1076,22 @@ function changeMarketQtyByIdx(globalIdx, delta) {
 }
 
 // ==========================================
-// SERVIÇOS E T.I.
+// SERVIÇOS E T.I. (SERVIÇOS BLOQUEADO CONTRA MISTO)
 // ==========================================
 function renderQuickServices() {
   const grid = $("quickServiceGrid");
   grid.innerHTML = "";
   const list = QUICK_SERVICES[state.category] || [];
+  const hasActiveSrv = state.category === 'servico' && state.items.length > 0;
+  const activeSrvKey = hasActiveSrv ? (state.items[0].baseName || state.items[0].name) : null;
+
   list.forEach((srv, i) => {
+    const isLocked = hasActiveSrv && activeSrvKey !== srv.name;
+
     if (srv.isCountable) {
       const totalQty = state.items.filter(it => it.baseName === srv.name).reduce((a, it) => a + (parseInt(it.qty) || 0), 0);
       const div = document.createElement("div");
-      div.className = `market-item ${totalQty > 0 ? 'has-qty' : ''}`;
+      div.className = `market-item ${totalQty > 0 ? 'has-qty' : ''} ${isLocked ? 'srv-locked' : ''}`;
       div.innerHTML = `
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <span class="text-xl shrink-0">${srv.icon}</span>
@@ -1110,7 +1110,7 @@ function renderQuickServices() {
     } else {
       const isSelected = state.items.some(it => it.baseName === srv.name);
       const div = document.createElement("div");
-      div.className = `market-item ${isSelected ? 'has-qty' : ''}`;
+      div.className = `market-item ${isSelected ? 'has-qty' : ''} ${isLocked ? 'srv-locked' : ''}`;
       div.innerHTML = `
         <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <span class="text-xl shrink-0">${srv.icon}</span>
@@ -1131,7 +1131,12 @@ function renderQuickServices() {
 function toggleGeneralService(index) {
   const srv = QUICK_SERVICES[state.category][index];
   const idx = state.items.findIndex(it => it.baseName === srv.name);
+
   if (idx === -1) {
+    if (state.category === 'servico' && state.items.length > 0) {
+      showToast("⚠️ Solicite apenas 1 serviço por memorando. Remova o atual para trocar.", "error");
+      return;
+    }
     state.items.push({
       name: srv.name,
       baseName: srv.name,
@@ -1139,7 +1144,8 @@ function toggleGeneralService(index) {
       qty: 1,
       isCountable: false,
       solLabel: srv.solLabel || "MANUTENÇÃO",
-      bodyDetail: srv.bodyDetail || `os serviços de ${srv.name}`
+      bodyDetail: srv.bodyDetail || `DE ${srv.name}`,
+      vinculo: srv.vinculo || "referente"
     });
   } else {
     state.items.splice(idx, 1);
@@ -1153,6 +1159,15 @@ function changeServiceQty(index, delta) {
   const srv = QUICK_SERVICES[state.category][index];
   const model = state.category === 'ti' ? $("tiModelInput").value.trim() : "";
 
+  let targetName = (state.category === 'ti' && srv.needsModel && model) ? `${srv.name} (${model})` : srv.name;
+  let idx = state.items.findIndex(it => it.name === targetName);
+  if (idx === -1) idx = state.items.findIndex(it => it.baseName === srv.name);
+
+  if (delta > 0 && idx === -1 && state.category === 'servico' && state.items.length > 0) {
+    showToast("⚠️ Solicite apenas 1 serviço por memorando. Remova o atual para trocar.", "error");
+    return;
+  }
+
   if (delta > 0 && state.category === 'ti' && srv.needsModel && !model) {
     if (!state.items.find(it => it.baseName === srv.name)) {
       showToast("⚠️ Preencha a Marca e Modelo na caixa vermelha primeiro!", "error");
@@ -1160,10 +1175,6 @@ function changeServiceQty(index, delta) {
       return;
     }
   }
-
-  let targetName = (state.category === 'ti' && srv.needsModel && model) ? `${srv.name} (${model})` : srv.name;
-  let idx = state.items.findIndex(it => it.name === targetName);
-  if (idx === -1) idx = state.items.findIndex(it => it.baseName === srv.name);
 
   if (idx === -1 && delta > 0) {
     state.items.push({ name: targetName, baseName: srv.name, unit: srv.unit || "Serviço", qty: 1, isCountable: true });
@@ -1182,6 +1193,11 @@ function onAddCustomItem() {
   const isSrv = state.category === 'servico';
   const isTi = state.category === 'ti';
   const isSrvOrTi = isSrv || isTi;
+
+  if (isSrv && state.items.length > 0) {
+    showToast("⚠️ Solicite apenas 1 serviço por memorando. Remova o atual para adicionar outro.", "error");
+    return;
+  }
 
   let qtyVal = parseInt($("customQty").value, 10);
   if (isNaN(qtyVal) || qtyVal <= 0) qtyVal = 1;
@@ -1207,8 +1223,9 @@ function onAddCustomItem() {
         unit: "Serviço",
         qty: 1,
         isCountable: false,
-        solLabel: "MANUTENÇÃO",
-        bodyDetail: `os serviços de ${name.toUpperCase()}`
+        solLabel: "EXECUÇÃO",
+        bodyDetail: `DE ${name.toUpperCase()}`,
+        vinculo: "referente"
       });
     } else {
       state.items.push({
@@ -1286,9 +1303,7 @@ function buildDocData() {
 
   let assuntoTxt = "—";
   if ((isSrv || isTI) && state.items.length > 0) {
-    assuntoTxt = (isSrv && state.items.length > 1)
-      ? "SERVIÇOS DE MANUTENÇÃO"
-      : state.items[0].name.toUpperCase();
+    assuntoTxt = state.items[0].name.toUpperCase();
   } else if (state.category) {
     const mapAssunto = {
       limpeza: 'MATERIAIS DE LIMPEZA', expediente: 'MATERIAIS DE EXPEDIENTE',
@@ -1308,40 +1323,33 @@ function buildDocData() {
     return { NUM: numStr, PRODUTO: prodStr, PRODUTOS: prodStr, APARELHO: prodStr, QTD: qtdStr, QUANTIDADE: qtdStr };
   });
 
-  // NO CORPO DE SERVIÇOS: EXTENSO MINÚSCULO NOS CONTÁVEIS + TEXTO NATURAL NOS SERVIÇOS GERAIS
-  let srvSolicitacao = "MANUTENÇÃO", srvDetalhe = "";
+  // NO CORPO DE SERVIÇOS (ÚNICO POR MEMORANDO):
+  // Template Word: "...que seja realizada a {SOLICITAÇÃO DESEJADA} {DETALHE PARA SOLICITAÇÃO}, {pertencentes} a {NOME DA ESCOLA}..."
+  let srvSolicitacao = "MANUTENÇÃO", srvDetalhe = "", srvPertencentes = "pertencente";
   if (isSrv && state.items.length > 0) {
-    let hasManut = false;
-    let hasRoco = false;
+    const it = state.items[0];
 
-    const partesDetalhe = state.items.map(it => {
-      if (it.isCountable === false) {
-        if (it.solLabel === "ROÇAGEM E LIMPEZA") hasRoco = true;
-        else hasManut = true;
-        return it.bodyDetail || `os serviços de ${it.name.toUpperCase()}`;
-      }
-
-      hasManut = true;
+    if (it.isCountable === false) {
+      srvSolicitacao = it.solLabel || "MANUTENÇÃO";
+      srvDetalhe = it.bodyDetail || `DE ${it.name.toUpperCase()}`;
+      srvPertencentes = it.vinculo || "referente";
+    } else {
       const q = parseInt(it.qty, 10) || 1;
       const numPad = String(q).padStart(2, '0');
       const low = it.name.toLowerCase();
+      srvSolicitacao = "MANUTENÇÃO";
+      srvPertencentes = q > 1 ? "pertencentes" : "pertencente";
+
       if (low.includes("ar condicionado") || low.includes("ar-condicionado")) {
-        return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "APARELHOS DE AR-CONDICIONADO" : "APARELHO DE AR-CONDICIONADO"}`;
+        srvDetalhe = `para ${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "APARELHOS DE AR-CONDICIONADO" : "APARELHO DE AR-CONDICIONADO"}`;
+      } else if (low.includes("ventilador")) {
+        srvDetalhe = `para ${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "VENTILADORES" : "VENTILADOR"}`;
+      } else if (low.includes("geladeira")) {
+        srvDetalhe = `para ${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "GELADEIRAS" : "GELADEIRA"}`;
+      } else {
+        srvDetalhe = `para ${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "UNIDADES" : "UNIDADE"} DE ${it.name.toUpperCase()}`;
       }
-      if (low.includes("ventilador")) {
-        return `${numPad} (${numeroPorExtenso(q, false)}) ${q > 1 ? "VENTILADORES" : "VENTILADOR"}`;
-      }
-      if (low.includes("geladeira")) {
-        return `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "GELADEIRAS" : "GELADEIRA"}`;
-      }
-      return `${numPad} (${numeroPorExtenso(q, true)}) ${q > 1 ? "UNIDADES" : "UNIDADE"} DE ${it.name.toUpperCase()}`;
-    });
-
-    if (hasRoco && !hasManut) srvSolicitacao = "ROÇAGEM E LIMPEZA";
-    else if (hasRoco && hasManut) srvSolicitacao = "MANUTENÇÃO, ROÇAGEM E LIMPEZA";
-    else srvSolicitacao = "MANUTENÇÃO";
-
-    srvDetalhe = joinNatural(partesDetalhe);
+    }
   }
 
   // NO CORPO DE T.I.: COM EXTENSO MINÚSCULO
@@ -1381,6 +1389,7 @@ function buildDocData() {
       "SOLICITAÇÃO": assuntoTxt,
       "SOLICITAÇÃO DESEJADA": srvSolicitacao,
       "DETALHE PARA SOLICITAÇÃO": srvDetalhe,
+      "pertencentes": srvPertencentes,
       "ESPACO_EXTRA": state.items.length <= 7 ? "\n".repeat(7 - state.items.length) : "",
       "SERVICO": tiServico,
       "DA(O)": tiDao,
@@ -1403,7 +1412,7 @@ function renderPreview() {
   } else if (isTI) {
     corpoHtml = `<p class="indent-6 text-justify my-4">Venho através deste solicitar de Vossa Senhoria, que seja realizada a <strong>${p["SERVICO"]} ${p["DA(O)"]} ${p["APARELHO"]}</strong> pertencente a ${p["NOME DA ESCOLA"]}. Encaminho para a SECRETARIA MUNICIPAL DE EDUCAÇÃO para as devidas providências.</p>`;
   } else if (isSrv) {
-    corpoHtml = `<p class="indent-6 text-justify my-4">Venho solicitar a Vossa Senhoria que seja realizada a <strong>${p["SOLICITAÇÃO DESEJADA"]}</strong> para <strong>${p["DETALHE PARA SOLICITAÇÃO"]}</strong>, pertencentes a ${p["NOME DA ESCOLA"]}, para atender às necessidades da mesma. Encaminho para a SECRETARIA MUNICIPAL DE EDUCAÇÃO para as devidas providências.</p>`;
+    corpoHtml = `<p class="indent-6 text-justify my-4">Venho solicitar a Vossa Senhoria que seja realizada a <strong>${p["SOLICITAÇÃO DESEJADA"]} ${p["DETALHE PARA SOLICITAÇÃO"]}</strong>, ${p["pertencentes"]} a ${p["NOME DA ESCOLA"]}, para atender às necessidades da mesma. Encaminho para a SECRETARIA MUNICIPAL DE EDUCAÇÃO para as devidas providências.</p>`;
   } else {
     const rows = p.itens.map(i => `<tr><td class="border a4-border px-1.5 py-0.5 text-center">${i.NUM}</td><td class="border a4-border px-1.5 py-0.5">${i.PRODUTO}</td><td class="border a4-border px-1.5 py-0.5">${i.QTD}</td></tr>`).join("");
     corpoHtml = `
